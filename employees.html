@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnboardFlow | Employee Onboarding</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Employee Page CSS -->
+    <link rel="stylesheet" href="css/employees.css">
+</head>
+<body>
+
+    <div class="employee-page">
+
+        <!-- Sidebar -->
+        <aside class="employee-sidebar">
+            <div class="sidebar-logo">
+                <h2>OnboardFlow</h2>
+                <p>HR Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="index.html">Home</a>
+                <a href="employees.html" class="active">Employees</a>
+                <a href="#">Workflows</a>
+                <a href="#">Tasks</a>
+                <a href="#">Reports</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="employee-main">
+
+            <!-- Top Bar -->
+            <header class="employee-topbar">
+                <div>
+                    <h1>New Employee Onboarding</h1>
+                    <p>Create and manage employee onboarding records.</p>
+                </div>
+
+                <span class="admin-badge">HR Admin</span>
+            </header>
+
+            <!-- Employee Form -->
+            <section class="employee-card">
+                <h2>Employee Registration Form</h2>
+                <p class="section-description">
+                    Complete the details below to create a new employee record.
+                </p>
+
+                <form id="employeeForm" class="employee-form">
+
+                    <!-- Hidden ID for editing later -->
+                    <input type="hidden" id="employeeId">
+
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="e.g. Daniella Jaber">
+                                <small id="fullNameError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Personal Email</label>
+                                <input type="email" id="email" placeholder="name@example.com">
+                                <small id="emailError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" placeholder="Minimum 6 characters">
+                                <small id="passwordError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="text" id="phone" placeholder="+961 00 000 000">
+                                <small id="phoneError" class="error-message"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Employment Details</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="position">Job Title / Position</label>
+                                <input type="text" id="position" placeholder="e.g. Software Developer">
+                                <small id="positionError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department">
+                                    <option value="">Select Department</option>
+                                    <option value="Human Resources">Human Resources</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Finance">Finance</option>
+                                </select>
+                                <small id="departmentError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="manager">Reporting Manager</label>
+                                <input type="text" id="manager" placeholder="e.g. Sarah Mansour">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="startDate">Start Date</label>
+                                <input type="date" id="startDate">
+                                <small id="startDateError" class="error-message"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Work Account</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="workEmail">Work Email</label>
+                                <input type="email" id="workEmail" placeholder="employee@company.com">
+                                <small id="workEmailError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="role">Platform Access Role</label>
+                                <select id="role">
+                                    <option value="">Select Role</option>
+                                    <option value="HR Admin">HR Admin</option>
+                                    <option value="Department Manager">Department Manager</option>
+                                    <option value="Employee">Employee</option>
+                                    <option value="Task Assignee">Task Assignee</option>
+                                </select>
+                                <small id="roleError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="template">Onboarding Template</label>
+                                <select id="template">
+                                    <option value="">Select Template</option>
+                                    <option value="Standard Office">Standard Office</option>
+                                    <option value="Remote First">Remote First</option>
+                                    <option value="Executive">Executive</option>
+                                </select>
+                                <small id="templateError" class="error-message"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <select id="status">
+                                    <option value="">Select Status</option>
+                                    <option value="Not Started">Not Started</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                                <small id="statusError" class="error-message"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-btn">Clear</button>
+                        <button type="submit" class="primary-btn" id="submitBtn">Create Employee</button>
+                    </div>
+
+                    <p id="formSuccess" class="form-success hidden"></p>
+                </form>
+            </section>
+
+            <!-- Employee Records Table -->
+            <section class="employee-card">
+                <div class="table-header">
+                    <div>
+                        <h2>Employee Records</h2>
+                        <p class="section-description">
+                            Employees will be displayed dynamically from the backend API.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="employee-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Position</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-table">
+                                    No employees loaded yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Employee Page JavaScript -->
+    <script src="js/employees.js"></script>
+</body>
+</html>

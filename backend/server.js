@@ -1,6 +1,12 @@
-// Import Express and CORS
+
+// OnboardFlow Backend API
+// Week 4 - Database Integration
+
+
+// Import Express, CORS, and Database
 const express = require("express");
 const cors = require("cors");
+const db = require("./database");
 
 // Create Express app
 const app = express();
@@ -12,27 +18,243 @@ const PORT = 5000;
 app.use(cors());
 app.use(express.json());
 
-// Sample employees data
-let employees = [
-    {
-        id: 1,
-        fullName: "Daniella Jaber",
-        position: "Software Developer",
-        department: "Engineering",
-        progress: 60,
-        status: "In Progress"
-    },
-    {
-        id: 2,
-        fullName: "Maya Hassan",
-        position: "Marketing Specialist",
-        department: "Marketing",
-        progress: 100,
-        status: "Completed"
-    }
-];
 
-// Sample onboarding tasks data
+// Home Route
+
+
+app.get("/", function (req, res) {
+    res.json({
+        message: "Welcome to OnboardFlow Backend API"
+    });
+});
+
+
+// Employees CRUD Routes - SQLite Database
+
+
+// GET all employees from database
+app.get("/api/employees", function (req, res) {
+    const sql = "SELECT * FROM Employees ORDER BY Id DESC";
+
+    db.all(sql, [], function (error, rows) {
+        if (error) {
+            return res.status(500).json({
+                error: "Failed to fetch employees."
+            });
+        }
+
+        res.json(rows);
+    });
+});
+
+// POST add new employee to database
+app.post("/api/employees", function (req, res) {
+    const {
+        fullName,
+        email,
+        password,
+        phone,
+        position,
+        department,
+        manager,
+        startDate,
+        workEmail,
+        role,
+        template,
+        status
+    } = req.body;
+
+    if (
+        !fullName ||
+        !email ||
+        !password ||
+        !phone ||
+        !position ||
+        !department ||
+        !startDate ||
+        !workEmail ||
+        !role ||
+        !template ||
+        !status
+    ) {
+        return res.status(400).json({
+            error: "All required employee fields must be completed."
+        });
+    }
+
+    const sql = `
+        INSERT INTO Employees
+        (FullName, Email, Password, Phone, Position, Department, Manager, StartDate, WorkEmail, Role, Template, Status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+
+    const values = [
+        fullName,
+        email,
+        password,
+        phone,
+        position,
+        department,
+        manager || "",
+        startDate,
+        workEmail,
+        role,
+        template,
+        status
+    ];
+
+    db.run(sql, values, function (error) {
+        if (error) {
+            console.error("Create employee error:", error.message);
+
+            return res.status(500).json({
+                error: "Failed to create employee."
+            });
+        }
+
+        res.status(201).json({
+            message: "Employee created successfully.",
+            employee: {
+                Id: this.lastID,
+                FullName: fullName,
+                Email: email,
+                Password: password,
+                Phone: phone,
+                Position: position,
+                Department: department,
+                Manager: manager || "",
+                StartDate: startDate,
+                WorkEmail: workEmail,
+                Role: role,
+                Template: template,
+                Status: status
+            }
+        });
+    });
+});
+
+// PUT update employee in database
+app.put("/api/employees/:id", function (req, res) {
+    const employeeId = req.params.id;
+
+    const {
+        fullName,
+        email,
+        password,
+        phone,
+        position,
+        department,
+        manager,
+        startDate,
+        workEmail,
+        role,
+        template,
+        status
+    } = req.body;
+
+    if (
+        !fullName ||
+        !email ||
+        !password ||
+        !phone ||
+        !position ||
+        !department ||
+        !startDate ||
+        !workEmail ||
+        !role ||
+        !template ||
+        !status
+    ) {
+        return res.status(400).json({
+            error: "All required employee fields must be completed."
+        });
+    }
+
+    const sql = `
+        UPDATE Employees
+        SET FullName = ?,
+            Email = ?,
+            Password = ?,
+            Phone = ?,
+            Position = ?,
+            Department = ?,
+            Manager = ?,
+            StartDate = ?,
+            WorkEmail = ?,
+            Role = ?,
+            Template = ?,
+            Status = ?
+        WHERE Id = ?
+    `;
+
+    const values = [
+        fullName,
+        email,
+        password,
+        phone,
+        position,
+        department,
+        manager || "",
+        startDate,
+        workEmail,
+        role,
+        template,
+        status,
+        employeeId
+    ];
+
+    db.run(sql, values, function (error) {
+        if (error) {
+            console.error("Update employee error:", error.message);
+
+            return res.status(500).json({
+                error: "Failed to update employee."
+            });
+        }
+
+        if (this.changes === 0) {
+            return res.status(404).json({
+                error: "Employee not found."
+            });
+        }
+
+        res.json({
+            message: "Employee updated successfully."
+        });
+    });
+});
+
+// DELETE employee from database
+app.delete("/api/employees/:id", function (req, res) {
+    const employeeId = req.params.id;
+
+    const sql = "DELETE FROM Employees WHERE Id = ?";
+
+    db.run(sql, [employeeId], function (error) {
+        if (error) {
+            console.error("Delete employee error:", error.message);
+
+            return res.status(500).json({
+                error: "Failed to delete employee."
+            });
+        }
+
+        if (this.changes === 0) {
+            return res.status(404).json({
+                error: "Employee not found."
+            });
+        }
+
+        res.json({
+            message: "Employee deleted successfully."
+        });
+    });
+});
+
+
+// Onboarding Tasks Routes
+// Week 3 sample routes kept for API demo
+
 let tasks = [
     {
         id: 1,
@@ -71,64 +293,12 @@ let tasks = [
     }
 ];
 
-// Sample demo requests data
-let demoRequests = [
-    {
-        id: 1,
-        fullName: "Daniella Jaber",
-        email: "daniella@example.com",
-        company: "OnboardFlow",
-        message: "I would like to request a demo."
-    }
-];
-
-// Home route
-app.get("/", function (req, res) {
-    res.json({
-        message: "Welcome to OnboardFlow Backend API"
-    });
-});
-
-// Get all employees
-app.get("/api/employees", function (req, res) {
-    res.json(employees);
-});
-
-// Add new employee
-app.post("/api/employees", function (req, res) {
-    const fullName = req.body.fullName;
-    const position = req.body.position;
-    const department = req.body.department;
-
-    if (!fullName || !position || !department) {
-        return res.status(400).json({
-            error: "Full name, position, and department are required."
-        });
-    }
-
-    const newEmployee = {
-        id: employees.length + 1,
-        fullName: fullName,
-        position: position,
-        department: department,
-        progress: 0,
-        status: "Not Started"
-    };
-
-    employees.push(newEmployee);
-
-    res.status(201).json({
-        message: "Employee added successfully",
-        employee: newEmployee
-    });
-});
-
-// Get all onboarding tasks
+// GET all onboarding tasks
 app.get("/api/tasks", function (req, res) {
     res.json(tasks);
 });
 
-// Add new onboarding task
+// POST add new onboarding task
 app.post("/api/tasks", function (req, res) {
     const employeeId = req.body.employeeId;
     const title = req.body.title;
@@ -156,12 +326,27 @@ app.post("/api/tasks", function (req, res) {
     });
 });
 
-// Get all demo requests
+
+// Demo Requests Routes
+// Week 3 sample routes kept for API demo
+
+
+let demoRequests = [
+    {
+        id: 1,
+        fullName: "Daniella Jaber",
+        email: "daniella@example.com",
+        company: "OnboardFlow",
+        message: "I would like to request a demo."
+    }
+];
+
+// GET all demo requests
 app.get("/api/demo-requests", function (req, res) {
     res.json(demoRequests);
 });
 
-// Add new demo request
+// POST add new demo request
 app.post("/api/demo-requests", function (req, res) {
     const fullName = req.body.fullName;
     const email = req.body.email;
@@ -190,45 +375,50 @@ app.post("/api/demo-requests", function (req, res) {
     });
 });
 
-// Dashboard summary route
+
+// Dashboard Summary Route - SQLite Database
+
+
 app.get("/api/dashboard", function (req, res) {
-    const totalEmployees = employees.length;
+    const employeeSql = `
+        SELECT
+            COUNT(*) AS totalEmployees,
+            SUM(CASE WHEN Status = 'In Progress' THEN 1 ELSE 0 END) AS activeOnboardings,
+            SUM(CASE WHEN Status = 'Completed' THEN 1 ELSE 0 END) AS completedOnboardings,
+            SUM(CASE WHEN Status = 'Not Started' THEN 1 ELSE 0 END) AS notStartedOnboardings
+        FROM Employees
+    `;
 
-    const activeOnboardings = employees.filter(function (employee) {
-        return employee.status === "In Progress";
-    }).length;
+    db.get(employeeSql, [], function (error, row) {
+        if (error) {
+            return res.status(500).json({
+                error: "Failed to fetch dashboard summary."
+            });
+        }
 
-    const completedOnboardings = employees.filter(function (employee) {
-        return employee.status === "Completed";
-    }).length;
+        const pendingTasks = tasks.filter(function (task) {
+            return task.status === "Pending";
+        }).length;
 
-    const pendingTasks = tasks.filter(function (task) {
-        return task.status === "Pending";
-    }).length;
+        const completedTasks = tasks.filter(function (task) {
+            return task.status === "Completed";
+        }).length;
 
-    const completedTasks = tasks.filter(function (task) {
-        return task.status === "Completed";
-    }).length;
-
-    let totalProgress = 0;
-
-    employees.forEach(function (employee) {
-        totalProgress += employee.progress;
-    });
-
-    const averageProgress = Math.round(totalProgress / employees.length);
-
-    res.json({
-        totalEmployees: totalEmployees,
-        activeOnboardings: activeOnboardings,
-        completedOnboardings: completedOnboardings,
-        pendingTasks: pendingTasks,
-        completedTasks: completedTasks,
-        averageProgress: averageProgress
+        res.json({
+            totalEmployees: row.totalEmployees || 0,
+            activeOnboardings: row.activeOnboardings || 0,
+            completedOnboardings: row.completedOnboardings || 0,
+            notStartedOnboardings: row.notStartedOnboardings || 0,
+            pendingTasks: pendingTasks,
+            completedTasks: completedTasks
+        });
     });
 });
 
-// Start server
+
+// Start Server
+
+
 app.listen(PORT, function () {
     console.log("OnboardFlow API is running on http://localhost:" + PORT);
 });
