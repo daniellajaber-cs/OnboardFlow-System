@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track employee onboarding workflows in OnboardFlow">
+    <title>Onboarding Workflows | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/workflows.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span><strong>OnboardFlow</strong><small id="sidebarRole">Admin Portal</small></span>
+            </div>
+            <nav class="sidebar__nav" aria-label="Main navigation">
+                <a class="nav-link" id="dashboardLink" href="admin-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="employees.html"><span class="nav-icon">♙</span>Team</a>
+                <a class="nav-link active" href="workflows.html" aria-current="page"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link" href="tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="analytics.html"><span class="nav-icon">⌁</span>Analytics</a>
+                <a class="nav-link" href="templates.html"><span class="nav-icon">▤</span>Templates</a>
+            </nav>
+            <div class="sidebar__footer">
+                <a class="nav-link" href="contact.html"><span class="nav-icon">?</span>Support</a>
+                <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+                <button class="sidebar__logout" data-logout type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="topbar workflow-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="topbar__mobile-brand"><span class="brand-mark"><i></i><i></i><i></i></span><strong>OnboardFlow</strong></div>
+                <div class="workflow-topbar__title"><strong>Onboarding Workflows</strong><span>Track employee onboarding journeys and assigned templates.</span></div>
+                <div class="topbar__actions">
+                    <button class="icon-button" id="refreshBtn" type="button" aria-label="Refresh workflows">↻</button>
+                    <div class="profile"><span class="profile__avatar" id="profileAvatar">U</span><span><strong id="profileName">User</strong><small id="profileRole">Admin</small></span></div>
+                    <button class="topbar__logout" data-logout type="button">Logout</button>
+                </div>
+            </header>
+
+            <main class="workflow-main">
+                <section class="workflow-heading">
+                    <div><p class="eyebrow">Employee journeys</p><h1>Onboarding Workflows</h1><p>Track progress across onboarding journeys and assigned templates.</p></div>
+                    <a class="workflow-button workflow-button--primary" href="employees.html"><span>＋</span>Create Workflow</a>
+                </section>
+
+                <div class="workflow-message" id="workflowMessage" role="status" aria-live="polite" hidden></div>
+
+                <section class="workflow-stats" aria-label="Workflow statistics">
+                    <article><span class="workflow-stat-icon">▤</span><div><small>Total Workflows</small><strong id="totalWorkflows">0</strong></div></article>
+                    <article><span class="workflow-stat-icon workflow-stat-icon--purple">↻</span><div><small>Active Workflows</small><strong id="activeWorkflows">0</strong></div></article>
+                    <article><span class="workflow-stat-icon workflow-stat-icon--green">✓</span><div><small>Completed</small><strong id="completedWorkflows">0</strong></div></article>
+                    <article><span class="workflow-stat-icon workflow-stat-icon--orange">◷</span><div><small>Not Started</small><strong id="notStartedWorkflows">0</strong></div></article>
+                </section>
+
+                <section class="workflow-filters" aria-label="Search and filter workflows">
+                    <label class="workflow-search"><span aria-hidden="true">⌕</span><input id="workflowSearch" type="search" placeholder="Search workflows by employee or template…" aria-label="Search workflows"></label>
+                    <label><span class="sr-only">Status</span><select id="statusFilter"><option value="">All statuses</option><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
+                    <label><span class="sr-only">Template</span><select id="templateFilter"><option value="">All templates</option></select></label>
+                    <label><span class="sr-only">Department</span><select id="departmentFilter"><option value="">All departments</option></select></label>
+                </section>
+
+                <section class="workflow-card-grid" id="workflowCardGrid" aria-label="Workflow journeys">
+                    <div class="workflow-empty">Loading workflow journeys…</div>
+                </section>
+
+                <section class="workflow-table-card">
+                    <div class="workflow-table-heading"><div><h2>All Workflow Journeys</h2><p id="workflowResults">Loading workflows…</p></div><button id="clearFiltersBtn" type="button">Clear filters</button></div>
+                    <div class="workflow-table-scroll">
+                        <table class="workflow-table">
+                            <thead><tr><th>Employee</th><th>Template</th><th>Department</th><th>Progress</th><th>Status</th><th>Start Date</th><th>Actions</th></tr></thead>
+                            <tbody id="workflowTableBody"><tr><td colspan="7" class="workflow-empty-cell">Loading workflow records…</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+    <script src="js/workflows.js"></script>
+</body>
+</html>

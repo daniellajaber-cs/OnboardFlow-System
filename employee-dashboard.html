@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your personal OnboardFlow onboarding progress and tasks.">
+    <title>Employee Dashboard | OnboardFlow</title>
+    <link rel="stylesheet" href="css/employee-dashboard.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="employee-dashboard.html" aria-label="OnboardFlow Employee Portal">
+                <span class="brand__mark">OF</span>
+                <span><strong>OnboardFlow</strong><small>Employee Portal</small></span>
+            </a>
+            <nav class="sidebar__nav" aria-label="Employee portal navigation">
+                <a class="nav-link active" href="employee-dashboard.html" aria-current="page"><span>⌂</span>Dashboard</a>
+                <a class="nav-link" href="employee-onboarding.html"><span>✓</span>My Onboarding</a>
+                <a class="nav-link" href="employee-tasks.html"><span>☷</span>My Tasks</a>
+                <a class="nav-link" href="employee-documents.html"><span>▤</span>Documents</a>
+                <a class="nav-link" href="employee-contact.html"><span>?</span>Contact Support</a>
+            </nav>
+            <div class="sidebar__footer">
+                <p>Need help getting started?</p>
+                <a href="employee-contact.html">Visit support</a>
+            </div>
+        </aside>
+
+        <div class="page">
+            <header class="topbar">
+                <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="taskSearch" type="search" placeholder="Search my tasks..." aria-label="Search my tasks">
+                </label>
+                <div class="topbar__actions">
+                    <button class="notification-button" type="button" aria-label="Notifications">♢<i></i></button>
+                    <div class="profile">
+                        <span class="profile__avatar" id="profileAvatar">MH</span>
+                        <span><strong id="profileName">Maya Hassan</strong><small id="profileRole">Employee</small></span>
+                    </div>
+                    <button class="logout-button" id="logoutButton" type="button">Logout</button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">Dashboard Overview</p>
+                        <h1 id="welcomeTitle">Welcome back, Maya</h1>
+                        <p>Here is your personal onboarding progress.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <a class="button button--secondary" href="employee-contact.html">Contact Support</a>
+                        <a class="button button--primary" href="employee-tasks.html">View My Tasks</a>
+                    </div>
+                </section>
+
+                <div class="dashboard-message" id="dashboardMessage" role="alert" hidden></div>
+                <section class="kpi-grid" id="kpiGrid" aria-label="Your onboarding summary"></section>
+
+                <section class="dashboard-grid">
+                    <div class="dashboard-column dashboard-column--main">
+                        <article class="card overview-card">
+                            <header class="card__header">
+                                <div><h2>My Onboarding Overview</h2><p>Your personal onboarding information and current progress.</p></div>
+                                <span class="badge badge--gray" id="employeeStatus">Loading</span>
+                            </header>
+                            <div class="profile-details" id="profileDetails"></div>
+                            <div class="progress-area">
+                                <div><strong>Overall progress</strong><span id="progressPercent">0%</span></div>
+                                <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Overall onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar"></i></div>
+                            </div>
+                        </article>
+
+                        <article class="card tasks-card">
+                            <header class="card__header">
+                                <div><h2>My Tasks</h2><p>Tasks assigned specifically to your onboarding.</p></div>
+                                <a href="employee-tasks.html">View all</a>
+                            </header>
+                            <div class="tasks-table-wrap">
+                                <table class="tasks-table">
+                                    <thead><tr><th>Task</th><th>Priority</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead>
+                                    <tbody id="tasksBody"><tr><td colspan="5" class="empty-state">Loading your tasks...</td></tr></tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-column">
+                        <article class="card timeline-card">
+                            <header class="card__header"><div><h2>Onboarding Timeline</h2><p>Your next steps at a glance.</p></div></header>
+                            <ol class="timeline" id="timeline"></ol>
+                        </article>
+
+                        <article class="card assistance-card">
+                            <span class="assistance-card__icon" aria-hidden="true">?</span>
+                            <h2>Need Assistance?</h2>
+                            <p>Our onboarding support team can help you with HR, IT, or task-related questions.</p>
+                            <div class="support-actions">
+                                <a class="support-link" href="mailto:hr@onboardflow.com">Contact HR Support <span>→</span></a>
+                                <a class="support-link" href="mailto:it@onboardflow.com">Contact IT Support <span>→</span></a>
+                            </div>
+                            <a class="button button--primary button--full" href="employee-contact.html">Contact Support</a>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+    <script src="js/employee-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View employees assigned to the OnboardFlow manager team">
+    <title>My Team | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/manager-dashboard.css">
+    <link rel="stylesheet" href="css/manager-team.css">
+</head>
+<body data-page-role="Manager">
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>OnboardFlow</strong><small>Manager Portal</small></span></div>
+            <nav class="sidebar__nav" aria-label="Manager navigation">
+                <a class="nav-link" href="manager-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link active" href="manager-team.html" aria-current="page"><span class="nav-icon">♙</span>My Team</a>
+                <a class="nav-link" href="manager-workflows.html"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link" href="manager-tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="manager-analytics.html"><span class="nav-icon">⌁</span>Team Analytics</a>
+                <a class="nav-link" href="manager-contact.html"><span class="nav-icon">◇</span>Contact</a>
+            </nav>
+            <div class="sidebar__footer">
+                <button class="sidebar__logout" id="logoutBtn" type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="manager-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="manager-welcome"><h1>My Team</h1><p>Track onboarding progress and tasks for employees assigned to your team.</p></div>
+                <div class="manager-topbar__actions">
+                    <a class="manager-button manager-button--secondary" href="manager-dashboard.html">Dashboard</a>
+                    <a class="manager-button manager-button--primary" href="manager-tasks.html">Review Tasks</a>
+                    <div class="manager-profile"><span class="profile__avatar" id="profileAvatar">RS</span><span><strong id="profileName">Rami Saad</strong><small id="managerRole">Manager</small></span></div>
+                </div>
+            </header>
+
+            <main class="manager-team-main">
+                <section class="manager-team-heading"><div><p class="eyebrow">Manager workspace</p><h1>My Team</h1><p>Track onboarding progress and tasks for employees assigned to your team.</p></div><button id="refreshTeamBtn" type="button">↻ Refresh</button></section>
+                <div class="manager-team-error" id="teamError" role="alert" hidden></div>
+
+                <section class="manager-team-kpis" aria-label="Team onboarding statistics">
+                    <article><span>♙</span><div><small>Team Members</small><strong id="teamMembersCount">0</strong></div></article>
+                    <article><span class="team-kpi-purple">↗</span><div><small>Active Onboarding</small><strong id="activeOnboardingCount">0</strong></div></article>
+                    <article><span class="team-kpi-green">✓</span><div><small>Completed Onboarding</small><strong id="completedOnboardingCount">0</strong></div></article>
+                    <article><span class="team-kpi-gray">○</span><div><small>Not Started</small><strong id="notStartedCount">0</strong></div></article>
+                </section>
+
+                <section class="manager-team-filters" aria-label="Search and filter team members">
+                    <label class="manager-team-search"><span aria-hidden="true">⌕</span><input id="teamSearch" type="search" placeholder="Search by name, email, or position" aria-label="Search team members"></label>
+                    <label><span>Department</span><select id="departmentFilter"><option value="">All departments</option></select></label>
+                    <label><span>Status</span><select id="statusFilter"><option value="">All statuses</option><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
+                    <button id="clearFiltersBtn" type="button">Clear filters</button>
+                </section>
+
+                <section class="manager-team-card-grid" id="teamCardGrid" aria-label="Team member cards"><div class="manager-team-empty">Loading team members…</div></section>
+
+                <section class="manager-team-table-card">
+                    <header><div><h2>Team Directory</h2><p id="teamResults">Loading employee records…</p></div></header>
+                    <div class="manager-team-table-scroll">
+                        <table class="manager-team-table">
+                            <thead><tr><th>Employee</th><th>Position</th><th>Department</th><th>Start Date</th><th>Template</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="teamTableBody"><tr><td colspan="8" class="manager-team-empty-cell">Loading team members…</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+    <script src="js/manager-team.js"></script>
+</body>
+</html>

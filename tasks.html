@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track onboarding tasks across the OnboardFlow team">
+    <title>Onboarding Tasks | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/tasks.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span><strong>OnboardFlow</strong><small id="sidebarRole">Admin Portal</small></span>
+            </div>
+            <nav class="sidebar__nav" aria-label="Main navigation">
+                <a class="nav-link" id="dashboardLink" href="admin-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="employees.html"><span class="nav-icon">♙</span>Team</a>
+                <a class="nav-link" href="workflows.html"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link active" href="tasks.html" aria-current="page"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="analytics.html"><span class="nav-icon">⌁</span>Analytics</a>
+                <a class="nav-link" href="templates.html"><span class="nav-icon">▤</span>Templates</a>
+            </nav>
+            <div class="sidebar__footer">
+                <a class="nav-link" href="contact.html"><span class="nav-icon">?</span>Support</a>
+                <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+                <button class="sidebar__logout" data-logout type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="topbar tasks-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="topbar__mobile-brand"><span class="brand-mark"><i></i><i></i><i></i></span><strong>OnboardFlow</strong></div>
+                <div class="tasks-topbar__title"><strong>Onboarding Tasks</strong><span>Manage work across every employee journey.</span></div>
+                <label class="tasks-top-search"><span aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search tasks or employees…" aria-label="Search tasks"></label>
+                <div class="topbar__actions">
+                    <div class="profile"><span class="profile__avatar" id="profileAvatar">U</span><span><strong id="profileName">User</strong><small id="profileRole">Admin</small></span></div>
+                    <button class="topbar__logout" data-logout type="button">Logout</button>
+                </div>
+            </header>
+
+            <main class="tasks-main">
+                <section class="tasks-heading">
+                    <div><p class="eyebrow">Task workspace</p><h1>Onboarding Tasks</h1><p>Track and manage onboarding tasks across HR, IT, managers, and employees.</p></div>
+                    <div class="tasks-heading__actions">
+                        <button class="tasks-refresh" id="refreshBtn" type="button"><span aria-hidden="true">↻</span>Refresh</button>
+                        <button class="tasks-add" id="addTaskBtn" type="button"><span aria-hidden="true">＋</span>Add Task</button>
+                    </div>
+                </section>
+
+                <div class="tasks-message" id="tasksMessage" role="status" aria-live="polite" hidden></div>
+
+                <section class="tasks-kpis" aria-label="Task statistics">
+                    <article><span class="task-kpi-icon">▤</span><div><small>Total Tasks</small><strong id="totalTasks">0</strong></div></article>
+                    <article><span class="task-kpi-icon task-kpi-icon--orange">◷</span><div><small>Pending</small><strong id="pendingTasks">0</strong></div></article>
+                    <article><span class="task-kpi-icon task-kpi-icon--blue">↻</span><div><small>In Progress</small><strong id="progressTasks">0</strong></div></article>
+                    <article><span class="task-kpi-icon task-kpi-icon--green">✓</span><div><small>Completed</small><strong id="completedTasks">0</strong></div></article>
+                </section>
+
+                <section class="tasks-filters" aria-label="Task filters">
+                    <label><span class="filter-label">Status</span><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+                    <label><span class="filter-label">Department</span><select id="departmentFilter"><option value="">All departments</option></select></label>
+                    <label><span class="filter-label">Priority</span><select id="priorityFilter"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+                    <button id="clearFiltersBtn" type="button">Clear filters</button>
+                </section>
+
+                <section class="kanban-board" aria-label="Onboarding task board">
+                    <article class="kanban-column kanban-column--pending">
+                        <header><span><i></i>Pending</span><strong id="pendingColumnCount">0</strong></header>
+                        <div class="kanban-list" id="pendingColumn"></div>
+                    </article>
+                    <article class="kanban-column kanban-column--progress">
+                        <header><span><i></i>In Progress</span><strong id="progressColumnCount">0</strong></header>
+                        <div class="kanban-list" id="progressColumn"></div>
+                    </article>
+                    <article class="kanban-column kanban-column--completed">
+                        <header><span><i></i>Completed</span><strong id="completedColumnCount">0</strong></header>
+                        <div class="kanban-list" id="completedColumn"></div>
+                    </article>
+                </section>
+
+                <section class="tasks-table-card">
+                    <div class="tasks-table-heading"><div><h2>All Onboarding Tasks</h2><p id="tasksResults">Loading tasks…</p></div><button id="tableRefreshBtn" type="button" aria-label="Refresh task table">↻</button></div>
+                    <div class="tasks-table-scroll">
+                        <table class="tasks-table">
+                            <thead><tr><th>Task</th><th>Employee</th><th>Department</th><th>Priority</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="tasksTableBody"><tr><td colspan="7" class="tasks-empty-cell">Loading onboarding tasks…</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+
+    <div class="task-modal" id="taskModal" hidden>
+        <button class="task-modal__backdrop" type="button" data-close-modal aria-label="Close task form"></button>
+        <section class="task-dialog" role="dialog" aria-modal="true" aria-labelledby="taskFormTitle">
+            <header><div><p class="eyebrow">Task details</p><h2 id="taskFormTitle">Add Task</h2><p>Create and assign an employee onboarding task.</p></div><button type="button" data-close-modal aria-label="Close">×</button></header>
+            <form id="taskForm" novalidate>
+                <input id="taskId" type="hidden">
+                <div class="task-form-grid">
+                    <label><span>Task Title</span><input id="taskTitle" type="text" placeholder="e.g. Prepare employee laptop"><small id="taskTitleError"></small></label>
+                    <label><span>Employee ID</span><input id="taskEmployeeId" type="number" min="1" placeholder="e.g. 1"><small id="taskEmployeeIdError"></small></label>
+                    <label><span>Employee Name <em>Optional</em></span><input id="taskEmployeeName" type="text" placeholder="e.g. Daniella Jaber"><small></small></label>
+                    <label><span>Department</span><input id="taskDepartment" type="text" placeholder="e.g. Information Technology"><small id="taskDepartmentError"></small></label>
+                    <label><span>Priority</span><select id="taskPriority"><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option></select><small id="taskPriorityError"></small></label>
+                    <label><span>Due Date</span><input id="taskDueDate" type="date"><small id="taskDueDateError"></small></label>
+                    <label class="task-form-status"><span>Status</span><select id="taskStatus"><option value="">Select status</option><option>Pending</option><option>In Progress</option><option>Completed</option></select><small id="taskStatusError"></small></label>
+                </div>
+                <div class="task-form-actions"><button class="tasks-refresh" type="button" data-close-modal>Cancel</button><button class="tasks-add" id="saveTaskBtn" type="submit">Create Task</button></div>
+            </form>
+        </section>
+    </div>
+    <script src="js/tasks.js"></script>
+</body>
+</html>

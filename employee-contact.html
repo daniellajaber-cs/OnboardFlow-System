@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the OnboardFlow employee onboarding support team.">
+    <title>Contact Support | OnboardFlow</title>
+    <link rel="stylesheet" href="css/employee-contact.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="employee-dashboard.html" aria-label="OnboardFlow Employee Portal">
+                <span class="brand__mark">OF</span>
+                <span><strong>OnboardFlow</strong><small>Employee Portal</small></span>
+            </a>
+            <nav class="sidebar__nav" aria-label="Employee portal navigation">
+                <a class="nav-link" href="employee-dashboard.html"><span>⌂</span>Dashboard</a>
+                <a class="nav-link" href="employee-onboarding.html"><span>✓</span>My Onboarding</a>
+                <a class="nav-link" href="employee-tasks.html"><span>☷</span>My Tasks</a>
+                <a class="nav-link" href="employee-documents.html"><span>▤</span>Documents</a>
+                <a class="nav-link active" href="employee-contact.html" aria-current="page"><span>?</span>Contact Support</a>
+            </nav>
+            <div class="sidebar__footer"><p>We are here to help with every step of onboarding.</p><a href="#supportFormCard">Submit a request</a></div>
+        </aside>
+
+        <div class="page">
+            <header class="topbar">
+                <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+                <label class="search-box"><span aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search my requests..." aria-label="Search my requests"></label>
+                <div class="topbar__actions">
+                    <button class="notification-button" type="button" aria-label="Notifications">♢<i></i></button>
+                    <div class="profile"><span class="profile__avatar" id="profileAvatar">MH</span><span><strong id="profileName">Maya Hassan</strong><small id="profileRole">Employee</small></span></div>
+                    <button class="logout-button" id="logoutButton" type="button">Logout</button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading">
+                    <div><p class="eyebrow">Support Center</p><h1>Contact Support</h1><p>Get help with onboarding, tasks, documents, account access, or equipment.</p></div>
+                    <button class="button button--primary" id="newRequestButton" type="button">New Support Request</button>
+                </section>
+                <div class="page-message" id="pageMessage" role="status" aria-live="polite" hidden></div>
+                <section class="kpi-grid support-kpis" id="summaryGrid" aria-label="Support request summary"></section>
+
+                <section class="quick-support" aria-labelledby="quickSupportHeading">
+                    <header class="section-heading"><div><h2 id="quickSupportHeading">Quick Support Options</h2><p>Choose a team to prefill your request category.</p></div></header>
+                    <div class="quick-support-grid">
+                        <article class="quick-card"><span>HR</span><h3>HR Support</h3><p>Questions about employee records, policies, onboarding documents, or employment information.</p><button data-support-category="HR Support" type="button">Contact Support</button></article>
+                        <article class="quick-card quick-card--it"><span>IT</span><h3>IT Support</h3><p>Issues with company email, software, accounts, or system access.</p><button data-support-category="IT Support" type="button">Contact Support</button></article>
+                        <article class="quick-card quick-card--documents"><span>DOC</span><h3>Document Support</h3><p>Problems uploading or replacing required onboarding documents.</p><button data-support-category="Documents" type="button">Contact Support</button></article>
+                        <article class="quick-card quick-card--equipment"><span>EQ</span><h3>Equipment Support</h3><p>Questions about laptops, accessories, or other assigned equipment.</p><button data-support-category="Equipment" type="button">Contact Support</button></article>
+                    </div>
+                </section>
+
+                <section class="card support-form-card" id="supportFormCard">
+                    <header class="card__header"><div><h2>Submit a Support Request</h2><p>Share the issue and the appropriate support team will follow up.</p></div></header>
+                    <form id="supportForm" novalidate>
+                        <label class="form-field"><span>Subject</span><input id="supportSubject" type="text" maxlength="120" placeholder="Briefly describe your issue"><small id="subjectError"></small></label>
+                        <div class="form-row">
+                            <label class="form-field"><span>Category</span><select id="supportCategory"><option value="">Select a category</option><option>HR Support</option><option>IT Support</option><option>Documents</option><option>Task Issue</option><option>Onboarding Issue</option><option>Account Access</option><option>Equipment</option><option>Other</option></select><small id="categoryError"></small></label>
+                            <label class="form-field"><span>Priority</span><select id="supportPriority"><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select><small id="priorityError"></small></label>
+                        </div>
+                        <label class="form-field"><span>Message</span><textarea id="supportMessage" rows="7" maxlength="2000" placeholder="Explain the issue and include any helpful details."></textarea><span class="character-counter" id="characterCounter">0 / 2000</span><small id="messageError"></small></label>
+                        <div class="form-actions"><button class="button button--secondary" id="clearFormButton" type="button">Clear</button><button class="button button--primary" id="submitRequestButton" type="submit">Submit Request</button></div>
+                    </form>
+                </section>
+
+                <section class="card requests-card">
+                    <header class="card__header"><div><h2>My Support Requests</h2><p>Track your submitted requests and support responses.</p></div></header>
+                    <div class="request-filters">
+                        <label class="filter-search"><span>Search</span><input id="requestSearch" type="search" placeholder="Search subject, category, or message"></label>
+                        <label><span>Status</span><select id="statusFilter"><option value="">All Statuses</option><option>Open</option><option>In Review</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></label>
+                        <label><span>Priority</span><select id="priorityFilter"><option value="">All Priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></label>
+                        <label><span>Category</span><select id="categoryFilter"><option value="">All Categories</option></select></label>
+                        <label><span>Sort</span><select id="sortFilter"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="priority">Priority</option><option value="status">Status</option></select></label>
+                        <button class="button button--secondary" id="clearFiltersButton" type="button">Clear Filters</button>
+                    </div>
+                    <div class="requests-table-wrap">
+                        <table class="requests-table"><thead><tr><th>Request</th><th>Category</th><th>Priority</th><th>Submitted</th><th>Status</th><th>Assigned To</th><th>Action</th></tr></thead><tbody id="requestsBody"></tbody></table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+
+    <div class="request-modal" id="requestModal" hidden>
+        <button class="request-modal__backdrop" type="button" data-close-request aria-label="Close request details"></button>
+        <section class="request-dialog" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+            <header><div><p class="eyebrow">Request Details</p><h2 id="requestModalTitle">Support Request</h2></div><button class="modal-close" type="button" data-close-request aria-label="Close">×</button></header>
+            <div class="request-modal-body" id="requestModalBody"></div>
+            <footer><button class="button button--secondary" type="button" data-close-request>Close</button><button class="button button--primary" id="submitAnotherButton" type="button">Submit Another Request</button></footer>
+        </section>
+    </div>
+    <script src="js/employee-contact.js"></script>
+</body>
+</html>

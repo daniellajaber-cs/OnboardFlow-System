@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create and manage reusable OnboardFlow onboarding templates">
+    <title>Template Builder | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>OnboardFlow</strong><small id="sidebarRole">Admin Portal</small></span></div>
+            <nav class="sidebar__nav" aria-label="Main navigation">
+                <a class="nav-link" id="dashboardLink" href="admin-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="employees.html"><span class="nav-icon">♙</span>Team</a>
+                <a class="nav-link" href="workflows.html"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link" href="tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="analytics.html"><span class="nav-icon">⌁</span>Analytics</a>
+                <a class="nav-link active" href="templates.html" aria-current="page"><span class="nav-icon">▤</span>Templates</a>
+            </nav>
+            <div class="sidebar__footer">
+                <a class="nav-link" href="contact.html"><span class="nav-icon">?</span>Support</a>
+                <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+                <button class="sidebar__logout" data-logout type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="topbar templates-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="topbar__mobile-brand"><span class="brand-mark"><i></i><i></i><i></i></span><strong>OnboardFlow</strong></div>
+                <div class="templates-topbar__title"><strong>Template Builder</strong><span>Create reusable onboarding journeys.</span></div>
+                <div class="topbar__actions"><div class="profile"><span class="profile__avatar" id="profileAvatar">U</span><span><strong id="profileName">User</strong><small id="profileRole">Admin</small></span></div><button class="topbar__logout" data-logout type="button">Logout</button></div>
+            </header>
+
+            <main class="templates-main">
+                <section class="templates-heading">
+                    <div><p class="eyebrow">Reusable journeys</p><h1>Template Builder</h1><p>Create and manage reusable onboarding templates for different employee roles and work styles.</p></div>
+                    <div class="template-heading-actions"><button class="template-secondary" id="saveChangesBtn" type="button">Save Changes</button><button class="template-primary" id="createTemplateBtn" type="button">＋ Create Template</button></div>
+                </section>
+
+                <div class="template-message" id="templateMessage" role="status" aria-live="polite" hidden></div>
+
+                <section class="template-kpis" aria-label="Template statistics">
+                    <article><span>▤</span><div><small>Total Templates</small><strong id="totalTemplates">0</strong></div></article>
+                    <article><span class="kpi-green">✓</span><div><small>Active Templates</small><strong id="activeTemplates">0</strong></div></article>
+                    <article><span class="kpi-orange">≡</span><div><small>Draft Templates</small><strong id="draftTemplates">0</strong></div></article>
+                    <article><span class="kpi-purple">↔</span><div><small>Assigned Workflows</small><strong id="assignedWorkflows">0</strong></div></article>
+                </section>
+
+                <section class="template-filters" aria-label="Search and filter templates">
+                    <label class="template-search"><span aria-hidden="true">⌕</span><input id="templateSearch" type="search" placeholder="Search templates…" aria-label="Search templates"></label>
+                    <label><span class="visually-hidden">Category</span><select id="categoryFilter"><option value="">All categories</option></select></label>
+                    <label><span class="visually-hidden">Status</span><select id="templateStatusFilter"><option value="">All statuses</option><option>Active</option><option>Draft</option></select></label>
+                    <label><span class="visually-hidden">Department</span><select id="templateDepartmentFilter"><option value="">All departments</option></select></label>
+                    <button id="clearTemplateFilters" type="button">Clear filters</button>
+                </section>
+
+                <section class="template-card-grid" id="templateCardGrid" aria-label="Onboarding templates"></section>
+
+                <section class="builder-card" id="builderCard">
+                    <div class="builder-heading"><div><h2>Build Template Steps</h2><p>Customize the chronological journey for this template.</p></div><span id="builderMode">New template</span></div>
+                    <div class="builder-layout">
+                        <form class="template-details" id="templateDetails">
+                            <label><span>Template Name</span><input id="builderName" type="text" placeholder="Template name"></label>
+                            <label><span>Description</span><textarea id="builderDescription" rows="3" placeholder="Short template description"></textarea></label>
+                            <label><span>Category</span><select id="builderCategory"><option>General Onboarding</option><option>Work Style</option><option>Role Based</option><option>Leadership</option><option>Early Career</option></select></label>
+                            <div class="details-split"><label><span>Department</span><select id="builderDepartment"><option>All Departments</option><option>Human Resources</option><option>Engineering</option><option>Information Technology</option><option>Marketing</option><option>Finance</option><option>Executive</option></select></label><label><span>Duration (Days)</span><input id="builderDuration" type="number" min="1" value="14"></label></div>
+                            <fieldset><legend>Template Status</legend><label><input type="radio" name="builderStatus" value="Active" checked> Active</label><label><input type="radio" name="builderStatus" value="Draft"> Draft</label></fieldset>
+                        </form>
+                        <div class="steps-panel">
+                            <h3>Timeline &amp; Actions</h3>
+                            <ol class="template-step-list" id="templateStepList"></ol>
+                            <button class="add-step-button" id="addStepBtn" type="button">⊕ Add Step</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="templates-table-card">
+                    <div class="templates-table-heading"><div><h2>All Templates</h2><p id="templatesSummary">Reusable onboarding journeys</p></div></div>
+                    <div class="templates-table-scroll">
+                        <table class="templates-table">
+                            <thead><tr><th>Template Name</th><th>Category</th><th>Department</th><th>Steps</th><th>Duration</th><th>Status</th><th>Last Updated</th><th>Actions</th></tr></thead>
+                            <tbody id="templatesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+
+    <div class="step-modal" id="stepModal" hidden>
+        <button class="step-modal__backdrop" data-close-step type="button" aria-label="Close step form"></button>
+        <form class="step-dialog" id="stepForm">
+            <header><div><p class="eyebrow">Timeline step</p><h2 id="stepFormTitle">Add Step</h2></div><button data-close-step type="button" aria-label="Close">×</button></header>
+            <input id="stepIndex" type="hidden">
+            <label><span>Step Title</span><input id="stepTitle" type="text" required placeholder="e.g. Prepare employee account"></label>
+            <label><span>Responsible Department</span><select id="stepDepartment"><option>Human Resources</option><option>Information Technology</option><option>Engineering</option><option>Manager</option><option>Finance</option><option>Employee</option></select></label>
+            <label class="required-check"><input id="stepRequired" type="checkbox" checked> This step is required</label>
+            <div><button class="template-secondary" data-close-step type="button">Cancel</button><button class="template-primary" type="submit">Save Step</button></div>
+        </form>
+    </div>
+    <script src="js/templates.js"></script>
+</body>
+</html>

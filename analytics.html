@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OnboardFlow reports and onboarding analytics">
+    <title>Reports &amp; Analytics | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>OnboardFlow</strong><small id="sidebarRole">Admin Portal</small></span></div>
+            <nav class="sidebar__nav" aria-label="Main navigation">
+                <a class="nav-link" id="dashboardLink" href="admin-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="employees.html"><span class="nav-icon">♙</span>Team</a>
+                <a class="nav-link" href="workflows.html"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link" href="tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link active" href="analytics.html" aria-current="page"><span class="nav-icon">⌁</span>Analytics</a>
+                <a class="nav-link" href="templates.html"><span class="nav-icon">▤</span>Templates</a>
+            </nav>
+            <div class="sidebar__footer">
+                <a class="nav-link" href="contact.html"><span class="nav-icon">?</span>Support</a>
+                <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+                <button class="sidebar__logout" data-logout type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="topbar analytics-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="topbar__mobile-brand"><span class="brand-mark"><i></i><i></i><i></i></span><strong>OnboardFlow</strong></div>
+                <div class="analytics-topbar__title"><strong>Reports &amp; Analytics</strong><span>Performance insights from live onboarding data.</span></div>
+                <div class="topbar__actions"><div class="profile"><span class="profile__avatar" id="profileAvatar">U</span><span><strong id="profileName">User</strong><small id="profileRole">Admin</small></span></div><button class="topbar__logout" data-logout type="button">Logout</button></div>
+            </header>
+
+            <main class="analytics-main">
+                <section class="analytics-heading">
+                    <div><p class="eyebrow">Admin reporting</p><h1>Reports &amp; Analytics</h1><p>Monitor onboarding performance, team capacity, and task completion.</p></div>
+                    <div class="export-actions"><button id="pdfButton" type="button">▣ PDF Report</button><button class="export-primary" id="excelButton" type="button">⇩ Export Excel</button></div>
+                </section>
+
+                <section class="analytics-controls" aria-label="Report date range">
+                    <div class="range-buttons"><button type="button" data-range="7">7 Days</button><button type="button" data-range="30">30 Days</button><button class="active" type="button" data-range="90">90 Days</button><button type="button" data-range="custom">Custom</button></div>
+                    <div class="custom-range" id="customRange" hidden><label>From <input id="dateFrom" type="date"></label><label>To <input id="dateTo" type="date"></label><button id="applyCustom" type="button">Apply</button></div>
+                    <button class="analytics-refresh" id="refreshAnalytics" type="button">↻ Refresh data</button>
+                </section>
+
+                <div class="analytics-message" id="analyticsMessage" role="status" aria-live="polite" hidden></div>
+
+                <section class="analytics-kpis" aria-label="Performance indicators">
+                    <article><span class="analytics-icon">◷</span><div><small>Avg Onboarding Time</small><strong id="averageTime">0 days</strong><p id="averageTimeMeta">Completed journeys</p></div></article>
+                    <article><span class="analytics-icon analytics-icon--green">✓</span><div><small>Completion Rate</small><strong id="completionRate">0%</strong><p id="completionMeta">0 completed</p></div></article>
+                    <article><span class="analytics-icon analytics-icon--orange">!</span><div><small>Overdue Rate</small><strong id="overdueRate">0%</strong><p id="overdueMeta">0 overdue tasks</p></div></article>
+                    <article class="analytics-kpi--featured"><span class="analytics-icon analytics-icon--purple">↻</span><div><small>Active Onboardings</small><strong id="activeOnboardings">0</strong><p id="activeMeta">0 total employees</p></div></article>
+                </section>
+
+                <section class="analytics-chart-grid">
+                    <article class="analytics-card completion-card">
+                        <div class="analytics-card__heading"><div><h2>Onboardings Completed</h2><p>Completed employee journeys by start period</p></div><span id="chartTotal">0 total</span></div>
+                        <div class="bar-chart" id="completionChart"><div class="analytics-empty">Loading completion data…</div></div>
+                    </article>
+                    <article class="analytics-card distribution-card">
+                        <div class="analytics-card__heading"><div><h2>Task Distribution</h2><p>Current workload by status</p></div></div>
+                        <div class="donut-layout"><div class="task-donut" id="taskDonut"><span><strong id="donutTotal">0</strong><small>Tasks</small></span></div><div class="donut-legend"><p><i class="legend-pending"></i>Pending <strong id="legendPending">0</strong></p><p><i class="legend-progress"></i>In Progress <strong id="legendProgress">0</strong></p><p><i class="legend-completed"></i>Completed <strong id="legendCompleted">0</strong></p></div></div>
+                    </article>
+                </section>
+
+                <section class="analytics-card department-card">
+                    <div class="analytics-card__heading"><div><h2>Department Breakdown</h2><p>Employee distribution across the organization</p></div><span id="departmentTotal">0 employees</span></div>
+                    <div class="department-list" id="departmentList"><div class="analytics-empty">Loading departments…</div></div>
+                </section>
+
+                <section class="analytics-card records-card">
+                    <div class="analytics-card__heading"><div><h2>Onboarding Records</h2><p id="recordsSummary">Loading employee records…</p></div></div>
+                    <div class="analytics-table-scroll">
+                        <table class="analytics-table">
+                            <thead><tr><th>Employee</th><th>Department</th><th>Start Date</th><th>Progress</th><th>Status</th><th>Duration</th></tr></thead>
+                            <tbody id="analyticsTableBody"><tr><td colspan="6" class="analytics-empty-cell">Loading onboarding records…</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

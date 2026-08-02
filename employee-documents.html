@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload and track your OnboardFlow onboarding documents.">
+    <title>Documents | OnboardFlow</title>
+    <link rel="stylesheet" href="css/employee-documents.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="employee-dashboard.html" aria-label="OnboardFlow Employee Portal">
+                <span class="brand__mark">OF</span>
+                <span><strong>OnboardFlow</strong><small>Employee Portal</small></span>
+            </a>
+            <nav class="sidebar__nav" aria-label="Employee portal navigation">
+                <a class="nav-link" href="employee-dashboard.html"><span>⌂</span>Dashboard</a>
+                <a class="nav-link" href="employee-onboarding.html"><span>✓</span>My Onboarding</a>
+                <a class="nav-link" href="employee-tasks.html"><span>☷</span>My Tasks</a>
+                <a class="nav-link active" href="employee-documents.html" aria-current="page"><span>▤</span>Documents</a>
+                <a class="nav-link" href="employee-contact.html"><span>?</span>Contact Support</a>
+            </nav>
+            <div class="sidebar__footer"><p>Questions about an onboarding document?</p><a href="employee-contact.html">Visit support</a></div>
+        </aside>
+
+        <div class="page">
+            <header class="topbar">
+                <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+                <label class="search-box"><span aria-hidden="true">⌕</span><input id="documentSearch" type="search" placeholder="Search documents..." aria-label="Search documents"></label>
+                <div class="topbar__actions">
+                    <button class="notification-button" type="button" aria-label="Notifications">♢<i></i></button>
+                    <div class="profile"><span class="profile__avatar" id="profileAvatar">MH</span><span><strong id="profileName">Maya Hassan</strong><small id="profileRole">Employee</small></span></div>
+                    <button class="logout-button" id="logoutButton" type="button">Logout</button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading">
+                    <div><p class="eyebrow">Document Center</p><h1>My Documents</h1><p>Upload and track the documents required to complete your onboarding.</p></div>
+                    <button class="button button--primary" id="openUploadButton" type="button">Upload Document</button>
+                </section>
+                <div class="page-message" id="pageMessage" role="status" aria-live="polite" hidden></div>
+                <section class="kpi-grid documents-kpis" id="summaryGrid" aria-label="Document summary"></section>
+
+                <section class="card completion-card">
+                    <div><p class="section-label">Your progress</p><h2>Document Completion</h2><p id="completionText">Loading your documents...</p></div>
+                    <div class="completion-score"><strong id="completionPercent">0%</strong><span>submitted</span></div>
+                    <div class="completion-progress"><div class="progress-track" id="completionTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="completionBar"></i></div><p id="requiredProgress">0 of 0 required documents approved</p></div>
+                </section>
+
+                <section class="documents-layout">
+                    <article class="card checklist-card">
+                        <header class="card__header"><div><h2>Required Document Checklist</h2><p>Upload each file and follow its review status.</p></div></header>
+                        <div class="document-list" id="documentChecklist"><p class="empty-state">Loading your documents...</p></div>
+                    </article>
+                    <aside class="documents-side">
+                        <article class="card recent-card"><header class="card__header"><div><h2>Recent Uploads</h2><p>Your latest submissions.</p></div></header><div id="recentUploads"><p class="empty-state">Loading uploads...</p></div></article>
+                        <article class="card help-card"><span class="help-icon">?</span><h2>Need help with a document?</h2><p>Contact HR Support if you are unsure which file to upload or why a document was rejected.</p><a class="button button--primary button--full" href="employee-contact.html">Contact Support</a></article>
+                    </aside>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+
+    <div class="upload-modal" id="uploadModal" hidden>
+        <button class="upload-modal__backdrop" type="button" data-close-upload aria-label="Close upload form"></button>
+        <section class="upload-dialog" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+            <header><div><p class="section-label">Submit a file</p><h2 id="uploadTitle">Upload Document</h2></div><button class="modal-close" type="button" data-close-upload aria-label="Close">×</button></header>
+            <form id="uploadForm">
+                <label class="form-field"><span>Document Type</span><select id="requirementSelect" required><option value="">Select a document type</option></select></label>
+                <div class="requirement-info" id="requirementInfo">Choose a document type to see its requirements.</div>
+                <label class="file-picker" for="documentFile"><span class="file-picker__icon">↑</span><strong>Choose a file</strong><small>PDF, image, or Word document as allowed</small><input id="documentFile" name="document" type="file"></label>
+                <div class="selected-file" id="selectedFile">No file selected.</div>
+                <p class="form-error" id="uploadError" role="alert"></p>
+                <footer><button class="button button--secondary" type="button" data-close-upload>Cancel</button><button class="button button--primary" id="uploadSubmit" type="submit" disabled>Upload Document</button></footer>
+            </form>
+        </section>
+    </div>
+    <script src="js/employee-documents.js"></script>
+</body>
+</html>

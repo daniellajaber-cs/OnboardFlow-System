@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OnboardFlow manager team onboarding dashboard">
+    <title>Manager Dashboard | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/manager-dashboard.css">
+</head>
+<body data-page-role="Manager">
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>OnboardFlow</strong><small>Manager Portal</small></span></div>
+            <nav class="sidebar__nav" aria-label="Manager navigation">
+                <a class="nav-link active" href="manager-dashboard.html" aria-current="page"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="manager-team.html"><span class="nav-icon">♙</span>My Team</a>
+                <a class="nav-link" href="manager-workflows.html"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link" href="manager-tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="manager-analytics.html"><span class="nav-icon">⌁</span>Team Analytics</a>
+                <a class="nav-link" href="manager-contact.html"><span class="nav-icon">◇</span>Contact</a>
+            </nav>
+            <div class="sidebar__footer">
+                <button class="sidebar__logout" id="logoutBtn" type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="manager-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="manager-welcome"><h1>Welcome back, <span id="managerName">Rami</span></h1><p>Here is your team onboarding overview.</p></div>
+                <div class="manager-topbar__actions">
+                    <a class="manager-button manager-button--secondary" href="manager-team.html">View Team</a>
+                    <a class="manager-button manager-button--primary" href="manager-tasks.html">Review Tasks</a>
+                    <button class="manager-notification" type="button" aria-label="Notifications">♧<i></i></button>
+                    <div class="manager-profile"><span class="profile__avatar" id="profileAvatar">RS</span><span><strong id="profileName">Rami Saad</strong><small id="managerRole">Manager</small></span></div>
+                </div>
+            </header>
+
+            <main class="manager-main">
+                <div class="manager-error" id="dashboardError" role="alert" hidden></div>
+
+                <section class="manager-kpis" aria-label="Manager team summary">
+                    <article><span class="manager-kpi-icon">♙</span><div><small>Team Members</small><strong id="teamMembersCount">0</strong></div></article>
+                    <article><span class="manager-kpi-icon manager-kpi-icon--purple">↗</span><div><small>Active Onboarding</small><strong id="activeOnboardingCount">0</strong></div></article>
+                    <article><span class="manager-kpi-icon manager-kpi-icon--blue">✓</span><div><small>Pending Tasks</small><strong id="pendingTasksCount">0</strong></div></article>
+                    <article><span class="manager-kpi-icon manager-kpi-icon--red">◇</span><div><small>Pending Approvals</small><strong id="pendingApprovalsCount">0</strong></div></article>
+                </section>
+
+                <section class="manager-content-grid">
+                    <div class="manager-primary-column">
+                        <article class="manager-card">
+                            <header class="manager-card__header"><div><h2>Team Onboarding Progress</h2><p>Current onboarding status across your team</p></div><a href="manager-team.html">View All</a></header>
+                            <div class="manager-progress-list" id="teamProgressList"><p class="manager-empty">Loading team members…</p></div>
+                        </article>
+
+                        <article class="manager-card manager-task-card">
+                            <header class="manager-card__header"><div><h2>Team Task Status</h2><p>Latest onboarding tasks assigned to your team</p></div><a href="manager-tasks.html">View All</a></header>
+                            <div class="manager-table-scroll">
+                                <table class="manager-task-table">
+                                    <thead><tr><th>Task Name</th><th>Assigned To</th><th>Priority</th><th>Due Date</th><th>Status</th></tr></thead>
+                                    <tbody id="teamTasksTableBody"><tr><td colspan="5" class="manager-empty-cell">Loading team tasks…</td></tr></tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+
+                    <aside class="manager-secondary-column">
+                        <article class="manager-card">
+                            <header class="manager-card__header"><div><h2>Manager Action Items</h2><p>Tasks that need your attention</p></div></header>
+                            <div class="manager-action-list" id="actionItemsList"><p class="manager-empty">Loading action items…</p></div>
+                        </article>
+                        <article class="manager-card">
+                            <header class="manager-card__header"><div><h2>Upcoming Start Dates</h2><p>Team members joining soon</p></div></header>
+                            <div class="manager-start-list" id="upcomingStartDatesList"><p class="manager-empty">Loading start dates…</p></div>
+                        </article>
+                    </aside>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+    <script src="js/manager-dashboard.js"></script>
+</body>
+</html>

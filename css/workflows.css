@@ -1,0 +1,88 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.workflow-topbar__title { display: grid; line-height: 1.25; }
+.workflow-topbar__title strong { font-size: .82rem; }
+.workflow-topbar__title span { color: #8a96a8; font-size: .62rem; }
+.workflow-main { width: min(100%,1540px); margin: auto; padding: 30px clamp(24px,3vw,46px) 52px; }
+.workflow-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.workflow-heading h1 { margin-bottom: 6px; font-size: clamp(1.7rem,2.4vw,2.15rem); line-height: 1.15; letter-spacing: -.04em; }
+.workflow-heading > div > p:last-child { color: var(--muted); font-size: .78rem; }
+.workflow-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border: 1px solid #dce2eb; border-radius: 8px; font-size: .7rem; font-weight: 700; text-decoration: none; }
+.workflow-button--primary { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 5px 12px rgba(37,99,235,.16); }
+.workflow-button--primary:hover { background: var(--blue-dark); }
+.workflow-message { margin-bottom: 16px; padding: 12px 14px; border: 1px solid #fecaca; border-radius: 9px; background: #fff4f4; color: #b42323; font-size: .72rem; font-weight: 650; }
+.workflow-message--success { border-color: #a7f3d0; background: #ecfdf5; color: #13734b; }
+.workflow-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin-bottom: 16px; }
+.workflow-stats article { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 3px 12px rgba(22,34,57,.025); }
+.workflow-stat-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 8px; background: #eaf2ff; color: var(--blue); font-size: .8rem; font-weight: 800; }
+.workflow-stat-icon--purple { background: #f0ebff; color: #7658dd; }
+.workflow-stat-icon--green { background: #e8f8ef; color: #168157; }
+.workflow-stat-icon--orange { background: #fff0e7; color: #c65f36; }
+.workflow-stats small { display: block; color: #778397; font-size: .61rem; font-weight: 650; }
+.workflow-stats strong { display: block; margin-top: 2px; font-size: 1.25rem; line-height: 1; letter-spacing: -.03em; }
+.workflow-filters { display: grid; grid-template-columns: minmax(260px,1fr) 145px 165px 165px; gap: 10px; margin-bottom: 16px; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.workflow-filters input, .workflow-filters select { width: 100%; height: 38px; border: 1px solid #dfe4ec; border-radius: 7px; outline: none; background: #fff; color: #536076; font-size: .68rem; }
+.workflow-filters input { padding: 0 12px 0 36px; }
+.workflow-filters select { padding: 0 9px; }
+.workflow-filters input:focus, .workflow-filters select:focus { border-color: #80aafa; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+.workflow-search { position: relative; }
+.workflow-search > span { position: absolute; top: 50%; left: 12px; color: #8b96a8; transform: translateY(-55%); }
+.workflow-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin-bottom: 18px; }
+.journey-card { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 3px 12px rgba(22,34,57,.025); }
+.journey-card__header { display: flex; align-items: flex-start; gap: 10px; }
+.journey-avatar { display: grid; flex: 0 0 35px; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #e8efff; color: #315fbd; font-size: .62rem; font-weight: 800; }
+.journey-person { display: grid; min-width: 0; }
+.journey-person strong { overflow: hidden; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+.journey-person small { overflow: hidden; color: #8c97a8; font-size: .58rem; text-overflow: ellipsis; white-space: nowrap; }
+.workflow-status { margin-left: auto; padding: 3px 7px; border-radius: 9px; font-size: .52rem; font-weight: 750; white-space: nowrap; }
+.workflow-status--not-started { background: #f1f2f4; color: #727c8b; }
+.workflow-status--in-progress { background: #e9efff; color: #315dc5; }
+.workflow-status--completed { background: #e8f7ef; color: #15754e; }
+.journey-meta { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 7px; color: #556278; font-size: .59rem; font-weight: 700; }
+.journey-meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.journey-meta span:last-child { color: var(--blue); }
+.workflow-progress { height: 5px; overflow: hidden; border-radius: 5px; background: #edf0f4; }
+.workflow-progress i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.journey-steps { display: grid; gap: 7px; margin-top: 14px; list-style: none; }
+.journey-steps li { display: flex; align-items: center; gap: 7px; color: #7d8899; font-size: .57rem; }
+.journey-steps i { display: grid; flex: 0 0 12px; width: 12px; height: 12px; place-items: center; border: 1px solid #b8c2cf; border-radius: 50%; font-size: .45rem; font-style: normal; }
+.journey-steps li.done { color: #536076; }
+.journey-steps li.done i { border-color: var(--blue); background: var(--blue); color: #fff; }
+.workflow-empty { grid-column: 1 / -1; padding: 42px; border: 1px dashed #dbe1e9; border-radius: 10px; background: #fff; color: #8490a3; font-size: .72rem; text-align: center; }
+.workflow-table-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 3px 12px rgba(22,34,57,.025); }
+.workflow-table-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 18px; }
+.workflow-table-heading h2 { margin-bottom: 3px; font-size: .85rem; }
+.workflow-table-heading p { color: #8b96a7; font-size: .59rem; }
+.workflow-table-heading button { border: 0; background: transparent; color: var(--blue); cursor: pointer; font-size: .6rem; font-weight: 700; }
+.workflow-table-heading button:hover { text-decoration: underline; }
+.workflow-table-scroll { overflow-x: auto; }
+.workflow-table { width: 100%; min-width: 850px; border-collapse: collapse; }
+.workflow-table th, .workflow-table td { padding: 11px 12px; border-top: 1px solid #edf0f4; color: #58657a; font-size: .61rem; text-align: left; vertical-align: middle; }
+.workflow-table th { background: #f8fafc; color: #778397; font-size: .54rem; letter-spacing: .035em; text-transform: uppercase; }
+.workflow-table__person { display: flex; align-items: center; gap: 8px; }
+.workflow-table__person .journey-avatar { flex-basis: 27px; width: 27px; height: 27px; font-size: .5rem; }
+.workflow-table__person span { display: grid; }
+.workflow-table__person strong { color: var(--ink); font-size: .63rem; }
+.workflow-table__person small { color: #919bac; font-size: .52rem; }
+.table-progress { display: flex; align-items: center; gap: 8px; }
+.table-progress .workflow-progress { width: 70px; }
+.table-progress strong { color: var(--blue); font-size: .55rem; }
+.workflow-action { color: var(--blue); font-weight: 700; text-decoration: none; }
+.workflow-empty-cell { padding: 30px !important; color: #8893a4 !important; text-align: center !important; }
+@media (max-width: 1100px) {
+    .workflow-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .workflow-filters { grid-template-columns: 1fr 1fr 1fr; }
+    .workflow-search { grid-column: 1 / -1; }
+}
+@media (max-width: 820px) {
+    .workflow-topbar__title { display: none; }
+    .workflow-main { padding: 27px 20px 45px; }
+    .workflow-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+    .workflow-heading { align-items: stretch; flex-direction: column; }
+    .workflow-card-grid, .workflow-filters { grid-template-columns: 1fr; }
+    .workflow-search { grid-column: auto; }
+}
+@media (max-width: 400px) {
+    .workflow-stats { grid-template-columns: 1fr; }
+}

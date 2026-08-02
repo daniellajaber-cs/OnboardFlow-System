@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OnboardFlow HR dashboard"><title>HR Dashboard | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page-role="HR">
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>OnboardFlow</strong><small>HR Admin</small></span></div>
+            <nav class="sidebar__nav" aria-label="Main navigation">
+                <a class="nav-link active" data-dashboard-link href="hr-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="employees.html"><span class="nav-icon">♙</span>Team</a><a class="nav-link" href="workflows.html"><span class="nav-icon">↻</span>Workflows</a><a class="nav-link" href="tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="analytics.html"><span class="nav-icon">⌁</span>Analytics</a><a class="nav-link" href="templates.html"><span class="nav-icon">▤</span>Templates</a>
+            </nav><div class="sidebar__footer"><a class="nav-link" href="contact.html"><span class="nav-icon">?</span>Support</a><a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a><button class="sidebar__logout" data-logout type="button"><span class="nav-icon">↪</span>Logout</button></div>
+        </aside>
+        <div class="dashboard-page">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><div class="topbar__mobile-brand"><span class="brand-mark"><i></i><i></i><i></i></span><strong>OnboardFlow</strong></div>
+                <label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search employees, tasks..." aria-label="Search dashboard"></label>
+                <div class="topbar__actions"><button class="icon-button" type="button" aria-label="Notifications"><span>♢</span><i></i></button><div class="profile"><span class="profile__avatar" id="profileAvatar">R</span><span><strong id="profileName">Rania</strong><small id="profileRole">HR</small></span></div><button class="topbar__logout" data-logout type="button">Logout</button></div>
+            </header>
+            <main class="dashboard-main">
+                <section class="welcome-row"><div><p class="eyebrow">Dashboard overview</p><h1 id="welcomeTitle">Welcome back</h1><p id="welcomeSubtitle"></p></div><div class="action-buttons"><a class="button button--secondary" href="employees.html">Start Onboarding</a><a class="button button--primary" href="employees.html"><span>＋</span>Add Employee</a></div></section>
+                <div class="dashboard-message" id="dashboardMessage" role="alert" hidden></div>
+                <section class="kpi-grid" id="kpiGrid" aria-label="Key performance indicators"></section>
+                <section class="content-grid">
+                    <article class="panel panel--wide"><div class="panel__header"><div><h2>Onboarding Progress</h2><p>Active employee journeys across your workspace</p></div><a href="process-details.html">View all <span>→</span></a></div><div class="progress-list" id="progressList"></div></article>
+                    <article class="panel"><div class="panel__header"><div><h2>Upcoming Start Dates</h2><p>New hires joining soon</p></div><a href="employee-list.html">View all</a></div><div class="starts-list" id="startsList"></div></article>
+                    <article class="panel panel--wide"><div class="panel__header"><div><h2 id="activityTitle">Recent Activity</h2><p id="activitySubtitle">Latest updates from your team</p></div><button class="more-button" type="button" aria-label="More options">•••</button></div><div class="activity-list" id="activityList"></div></article>
+                    <article class="panel support-card"><span class="support-card__icon">?</span><div><h2>Need assistance?</h2><p>Our onboarding specialists are here to help your team succeed.</p></div><a href="contact.html">Contact support</a></article>
+                </section>
+            </main>
+        </div><button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div><script src="js/dashboard.js"></script>
+</body>
+</html>

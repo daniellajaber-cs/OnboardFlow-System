@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact HR, Admin, or IT support from the OnboardFlow Manager Portal">
+    <title>Contact Support | OnboardFlow</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/manager-dashboard.css">
+    <link rel="stylesheet" href="css/manager-contact.css">
+</head>
+<body data-page-role="Manager">
+    <div class="dashboard-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>OnboardFlow</strong><small>Manager Portal</small></span></div>
+            <nav class="sidebar__nav" aria-label="Manager navigation">
+                <a class="nav-link" href="manager-dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="manager-team.html"><span class="nav-icon">♙</span>My Team</a>
+                <a class="nav-link" href="manager-workflows.html"><span class="nav-icon">↻</span>Workflows</a>
+                <a class="nav-link" href="manager-tasks.html"><span class="nav-icon">✓</span>Tasks</a>
+                <a class="nav-link" href="manager-analytics.html"><span class="nav-icon">⌁</span>Team Analytics</a>
+                <a class="nav-link active" href="manager-contact.html" aria-current="page"><span class="nav-icon">◇</span>Contact</a>
+            </nav>
+            <div class="sidebar__footer">
+                <button class="sidebar__logout" id="logoutBtn" type="button"><span class="nav-icon">↪</span>Logout</button>
+            </div>
+        </aside>
+
+        <div class="dashboard-page">
+            <header class="manager-topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="manager-welcome"><h1>Contact Support</h1><p>Send questions, requests, or onboarding issues to the HR/Admin support team.</p></div>
+                <div class="manager-topbar__actions">
+                    <a class="manager-button manager-button--secondary" href="manager-dashboard.html">Dashboard</a>
+                    <div class="manager-profile"><span class="profile__avatar" id="profileAvatar">RS</span><span><strong id="profileName">Rami Saad</strong><small id="managerRole">Manager</small></span></div>
+                </div>
+            </header>
+
+            <main class="manager-contact-main">
+                <section class="manager-contact-heading">
+                    <div><p class="eyebrow">Manager support</p><h1>Contact Support</h1><p>Send questions, requests, or onboarding issues to the HR/Admin support team.</p></div>
+                </section>
+                <div class="manager-contact-message" id="supportMessage" role="status" aria-live="polite" hidden></div>
+
+                <section class="manager-contact-grid">
+                    <article class="manager-support-card manager-support-form-card">
+                        <header><h2>Submit a Support Request</h2><p>Share the issue and the appropriate support team will follow up.</p></header>
+                        <form id="supportForm" novalidate>
+                            <label><span>Subject</span><input id="supportSubject" type="text" placeholder="Briefly describe your request" maxlength="120"><small id="subjectError"></small></label>
+                            <div class="manager-support-form-row">
+                                <label><span>Category</span><select id="supportCategory"><option value="">Select category</option><option>HR Support</option><option>IT Support</option><option>Admin Support</option><option>Workflow Issue</option><option>Task Issue</option><option>Other</option></select><small id="categoryError"></small></label>
+                                <label><span>Priority</span><select id="supportPriority"><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option></select><small id="priorityError"></small></label>
+                            </div>
+                            <label><span>Message</span><textarea id="supportBody" rows="6" placeholder="Include the employee, workflow, task, or access details that will help us investigate." maxlength="1500"></textarea><small id="messageError"></small></label>
+                            <div class="manager-support-form-actions"><button id="submitRequestBtn" type="submit">Submit Request</button></div>
+                        </form>
+                    </article>
+
+                    <aside class="manager-quick-support" aria-label="Quick support contacts">
+                        <article><span class="support-icon support-icon--hr">HR</span><div><h2>HR Support</h2><p>Questions about employee records, onboarding policies, and documentation.</p></div></article>
+                        <article><span class="support-icon support-icon--it">IT</span><div><h2>IT Support</h2><p>Issues related to accounts, equipment, access, or software setup.</p></div></article>
+                        <article><span class="support-icon support-icon--admin">AD</span><div><h2>Admin Support</h2><p>System access, dashboard issues, and role permissions.</p></div></article>
+                    </aside>
+                </section>
+
+                <section class="manager-support-card manager-support-requests">
+                    <header><div><h2>Recent Support Requests</h2><p>Your latest Manager Portal support activity</p></div></header>
+                    <div class="manager-support-table-scroll">
+                        <table class="manager-support-table">
+                            <thead><tr><th>Request</th><th>Category</th><th>Priority</th><th>Status</th><th>Date</th></tr></thead>
+                            <tbody id="supportRequestsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+    </div>
+    <script src="js/manager-contact.js"></script>
+</body>
+</html>
