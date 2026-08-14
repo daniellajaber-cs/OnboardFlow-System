@@ -66,6 +66,17 @@
         return;
     }
 
+    const nativeFetch = window.fetch.bind(window);
+    function authFetch(url, options) {
+        options = options || {};
+        options.headers = Object.assign({}, options.headers || {}, {
+            "X-OnboardFlow-User-Email": user.email,
+            "X-OnboardFlow-User-Role": user.role
+        });
+        return nativeFetch(url, options);
+    }
+    const fetch = authFetch;
+
     function escapeHtml(value) {
         return String(value === null || value === undefined ? "" : value)
             .replace(/&/g, "&amp;")
@@ -94,7 +105,8 @@
         document.getElementById("profileName").textContent = fullName;
         document.getElementById("profileRole").textContent = userRole;
         document.getElementById("profileAvatar").textContent = initials(fullName);
-        document.querySelector("[data-dashboard-link]").href = ROLE_PAGES[userRole];
+        const dashboardLink = document.querySelector("[data-dashboard-link]");
+        if (dashboardLink) dashboardLink.href = ROLE_PAGES[userRole];
     }
 
     function setDashboardMessage(message, type) {
@@ -140,7 +152,7 @@
         const progressList = document.getElementById("progressList");
 
         if (!employees.length) {
-            progressList.innerHTML = '<p class="dashboard-empty">No employees found yet.</p>';
+            progressList.innerHTML = '<p class="dashboard-empty">No active onboarding records.</p>';
             return;
         }
 
@@ -172,7 +184,7 @@
         const startsList = document.getElementById("startsList");
 
         if (!employees.length) {
-            startsList.innerHTML = '<p class="dashboard-empty">No employees found yet.</p>';
+            startsList.innerHTML = '<p class="dashboard-empty">No upcoming employee start dates.</p>';
             return;
         }
 
@@ -191,7 +203,7 @@
         const activityList = document.getElementById("activityList");
 
         if (!employees.length) {
-            activityList.innerHTML = '<p class="dashboard-empty">No employees found yet.</p>';
+            activityList.innerHTML = '<p class="dashboard-empty">No recent onboarding activity.</p>';
             return;
         }
 

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OnboardFlow HR onboarding analytics">
+<title>Analytics | OnboardFlow HR</title>
+<link rel="stylesheet" href="css/hr-team.css">
+<link rel="stylesheet" href="css/hr-analytics.css">
+<link rel="stylesheet" href="css/shared-sidebar.css">
+<link rel="stylesheet" href="css/shared-typography.css">
+<link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="hr-dashboard.html">
+<span class="brand-mark">O</span>
+<span>OnboardFlow<small>HR Admin</small>
+</span>
+</a>
+<nav aria-label="HR navigation">
+<a href="hr-dashboard.html">
+<span>?</span>Dashboard</a>
+<a href="hr-team.html">
+<span>?</span>Team</a>
+<a href="hr-workflows.html">
+<span>?</span>Workflows</a>
+<a href="hr-tasks.html">
+<span>?</span>Tasks</a>
+<a href="hr-documents.html">
+<span>?</span>Documents</a>
+<a class="active" href="hr-analytics.html" aria-current="page">
+<span>?</span>Analytics</a>
+<a href="templates.html">
+<span>?</span>Templates</a>
+</nav>
+<button class="sidebar-logout" id="sidebarLogout" type="button">? <span>Logout</span>
+</button>
+</aside>
+<button class="backdrop" id="sidebarBackdrop" aria-label="Close menu" type="button">
+</button>
+<div class="page">
+<header class="topbar">
+<button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">?</button>
+<label class="top-search">
+<input id="topSearch" type="search" placeholder="Search analytics..." aria-label="Search employee analytics">
+</label>
+<div class="topbar-actions">
+<button class="notification" aria-label="Notifications" type="button">?<i>
+</i>
+</button>
+<div class="profile">
+<span class="avatar" id="profileAvatar">RA</span>
+<span>
+<strong id="profileName">Rania Ali</strong>
+<small>HR</small>
+</span>
+</div>
+<button class="logout-button" id="logoutButton" type="button">Logout</button>
+</div>
+</header>
+<main>
+<section class="page-heading">
+<div>
+<p class="eyebrow">HR INSIGHTS</p>
+<h1>Analytics</h1>
+<p>Monitor onboarding progress, task performance, document readiness, and employee status.</p>
+</div>
+<button class="button secondary" id="refreshButton" type="button">Refresh</button>
+</section>
+<div class="page-message" id="pageMessage" role="status" hidden>
+</div>
+<section class="analytics-kpis" id="primarySummary" aria-label="Primary HR metrics">
+</section>
+<section class="secondary-metrics" id="secondarySummary" aria-label="Additional HR metrics">
+</section>
+<section class="analytics-chart-grid">
+<article class="analytics-card">
+<header>
+<div>
+<h2>Onboarding Status</h2>
+<p>Organization-wide employee journey status.</p>
+</div>
+</header>
+<div class="bar-list" id="onboardingStatus">
+</div>
+</article>
+<article class="analytics-card">
+<header>
+<div>
+<h2>Task Performance</h2>
+<p>Current onboarding workload and completion.</p>
+</div>
+</header>
+<div id="taskPerformance">
+</div>
+</article>
+<article class="analytics-card">
+<header>
+<div>
+<h2>Document Readiness</h2>
+<p>Employee submission and review readiness.</p>
+</div>
+<a href="hr-documents.html">Review Documents</a>
+</header>
+<div class="bar-list" id="documentReadiness">
+</div>
+</article>
+</section>
+<section class="analytics-card department-card">
+<header>
+<div>
+<h2>Onboarding by Department</h2>
+<p>Employee activity and task completion across departments.</p>
+</div>
+</header>
+<div class="department-list" id="departmentBreakdown">
+</div>
+</section>
+<section class="analytics-side-grid">
+<article class="analytics-card">
+<header>
+<div>
+<h2>Upcoming Start Dates</h2>
+<p>Employees joining next.</p>
+</div>
+</header>
+<div id="upcomingStartDates">
+</div>
+</article>
+<article class="analytics-card">
+<header>
+<div>
+<h2>HR Attention Required</h2>
+<p>Current onboarding issues requiring action.</p>
+</div>
+</header>
+<div id="attentionItems">
+</div>
+</article>
+</section>
+<div class="analytics-filter-panel">
+<div class="analytics-filter-grid">
+<div class="filter-group">
+<label for="employeeSearch">Search</label>
+<div class="search-wrapper">
+<input id="employeeSearch" type="search" placeholder="Search employees, managers, templates...">
+</div>
+</div>
+<div class="filter-group">
+<label for="statusFilter">Status</label>
+<select id="statusFilter">
+<option value="">All Statuses</option>
+<option>Not Started</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="departmentFilter">Department</label>
+<select id="departmentFilter">
+<option value="">All Departments</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="managerFilter">Manager</label>
+<select id="managerFilter">
+<option value="">All Managers</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="templateFilter">Template</label>
+<select id="templateFilter">
+<option value="">All Templates</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="attentionFilter">Attention</label>
+<select id="attentionFilter">
+<option value="">All Employees</option>
+<option value="attention">Needs Attention</option>
+<option value="track">On Track</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="sortFilter">Sort</label>
+<select id="sortFilter">
+<option value="name">Name A-Z</option>
+<option value="progress-asc">Progress Low to High</option>
+<option value="progress-desc">Progress High to Low</option>
+<option value="start-asc">Start Date Earliest</option>
+<option value="start-desc">Start Date Latest</option>
+<option value="attention">Needs Attention First</option>
+</select>
+</div>
+<div class="filter-group filter-clear">
+<label class="invisible-label">Actions</label>
+<button id="clearFiltersButton" type="button">Clear Filters</button>
+</div>
+</div>
+</div>
+<section class="table-card analytics-table-card">
+<header>
+<div>
+<h2>Employee Onboarding Overview</h2>
+<p id="resultsSummary">Loading employee analytics...</p>
+</div>
+</header>
+<div class="analytics-table-wrapper">
+<table class="employee-analytics-table">
+<thead>
+<tr>
+<th>Employee</th>
+<th>Department</th>
+<th>Manager</th>
+<th>Template</th>
+<th>Start Date</th>
+<th>Progress</th>
+<th>Tasks</th>
+<th>Documents</th>
+<th>Status</th>
+<th>Attention</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="employeeTableBody">
+<tr>
+<td colspan="11" class="empty-cell">Loading HR analytics...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script src="js/shared-sidebar.js">
+</script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/hr-analytics.js">
+</script>
+</body>
+</html>
+

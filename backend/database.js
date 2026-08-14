@@ -3,9 +3,14 @@
 // Week 4 - SQLite Database Integration
 
 const sqlite3 = require("sqlite3").verbose();
+const path = require("path");
 
-// Connect to SQLite database file
-const db = new sqlite3.Database("./onboardflow.db", function (error) {
+// Always open the database beside this module. Using a cwd-relative path caused
+// the root-level legacy database to be opened when the server was started from
+// the repository root.
+const dbPath = path.join(__dirname, "onboardflow.db");
+console.log("SQLite database path:", dbPath);
+const db = new sqlite3.Database(dbPath, function (error) {
     if (error) {
         console.error("Database connection error:", error.message);
     } else {
@@ -125,7 +130,7 @@ db.serialize(function () {
         "Marketing",
         "Rami Saad",
         "2026-08-05",
-        "maya.hassan@onboardflow.com",
+        "employee@onboardflow.com",
         "Employee",
         "Standard Office Onboarding",
         "In Progress"
@@ -410,6 +415,24 @@ db.run(`
     )
 `);
 
+// Shared per-user preferences for the Settings Center.
+db.run(`
+    CREATE TABLE IF NOT EXISTS UserSettings (
+        Id INTEGER PRIMARY KEY AUTOINCREMENT,
+        UserId INTEGER NOT NULL UNIQUE,
+        EmailNotifications INTEGER NOT NULL DEFAULT 1,
+        TaskReminders INTEGER NOT NULL DEFAULT 1,
+        DocumentNotifications INTEGER NOT NULL DEFAULT 1,
+        SupportNotifications INTEGER NOT NULL DEFAULT 1,
+        OnboardingNotifications INTEGER NOT NULL DEFAULT 1,
+        TeamNotifications INTEGER NOT NULL DEFAULT 1,
+        HrReviewNotifications INTEGER NOT NULL DEFAULT 1,
+        SystemNotifications INTEGER NOT NULL DEFAULT 1,
+        UpdatedAt TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (UserId) REFERENCES Users(Id)
+    )
+`);
+
 // Insert sample users for authentication
 db.serialize(function () {
     db.get("SELECT COUNT(*) AS count FROM Users", function (error, row) {
@@ -432,6 +455,17 @@ db.serialize(function () {
             console.log("Sample users inserted successfully.");
         }
     });
+
+    // Keep the HR dashboard account available even in databases that were
+    // created before the demo users were introduced.
+    db.run(
+        `INSERT OR IGNORE INTO Users (FullName, Email, Password, Role)
+         VALUES (?, ?, ?, ?)`,
+        ["Rania Ali", "hr@onboardflow.com", "123456", "HR"],
+        function (error) {
+            if (error) console.error("HR user seed error:", error.message);
+        }
+    );
 });
 
 // Create Manager Portal support requests and seed them only when the table is empty.

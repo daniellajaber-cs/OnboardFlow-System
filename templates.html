@@ -7,6 +7,10 @@
     <title>Template Builder | OnboardFlow</title>
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/templates.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
 </head>
 <body>
     <div class="dashboard-shell">
@@ -51,7 +55,7 @@
                 </section>
 
                 <section class="template-filters" aria-label="Search and filter templates">
-                    <label class="template-search"><span aria-hidden="true">⌕</span><input id="templateSearch" type="search" placeholder="Search templates…" aria-label="Search templates"></label>
+                    <label class="template-search"><input id="templateSearch" type="search" placeholder="Search templates…" aria-label="Search templates"></label>
                     <label><span class="visually-hidden">Category</span><select id="categoryFilter"><option value="">All categories</option></select></label>
                     <label><span class="visually-hidden">Status</span><select id="templateStatusFilter"><option value="">All statuses</option><option>Active</option><option>Draft</option></select></label>
                     <label><span class="visually-hidden">Department</span><select id="templateDepartmentFilter"><option value="">All departments</option></select></label>
@@ -103,6 +107,9 @@
             <div><button class="template-secondary" data-close-step type="button">Cancel</button><button class="template-primary" type="submit">Save Step</button></div>
         </form>
     </div>
+    <script src="js/shared-sidebar.js"></script>
+    <script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
     <script src="js/templates.js"></script>
 </body>
 </html>

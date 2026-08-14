@@ -34,6 +34,14 @@
         return;
     }
 
+    const nativeFetch = window.fetch.bind(window);
+    function authFetch(url, options) {
+        options = options || {};
+        options.headers = Object.assign({}, options.headers || {}, { "X-OnboardFlow-User-Email": user.email, "X-OnboardFlow-User-Role": user.role });
+        return nativeFetch(url, options);
+    }
+    const fetch = authFetch;
+
     function initials(name) {
         return String(name || "U").trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join("").toUpperCase() || "U";
     }
@@ -44,8 +52,10 @@
         byId("profileName").textContent = name;
         byId("profileRole").textContent = role;
         byId("profileAvatar").textContent = initials(name);
-        byId("dashboardLink").href = ROLE_PAGES[role];
-        byId("sidebarRole").textContent = ROLE_LABELS[role];
+        const dashboardLink = byId("dashboardLink");
+        const sidebarRole = byId("sidebarRole");
+        if (dashboardLink) dashboardLink.href = ROLE_PAGES[role];
+        if (sidebarRole) sidebarRole.textContent = ROLE_LABELS[role];
     }
 
     function logout() {
@@ -121,6 +131,7 @@
 
     function dateFilteredEmployees() {
         if (!employees.length) return [];
+        if (selectedRange === "all") return employees.slice();
         let from;
         let to;
         if (selectedRange === "custom") {
@@ -130,19 +141,19 @@
             to.setHours(23, 59, 59, 999);
         } else {
             to = new Date();
-            to.setDate(to.getDate() + Number(selectedRange));
+            to.setHours(23, 59, 59, 999);
             from = new Date();
             from.setDate(from.getDate() - Number(selectedRange));
         }
         return employees.filter(function (employee) {
             const date = parseDate(employeeField(employee, "StartDate", "startDate"));
-            return !date || (date >= from && date <= to);
+            return date && date >= from && date <= to;
         });
     }
 
     function renderKpis(records) {
         const completed = records.filter(function (employee) { return statusOf(employee) === "Completed"; });
-        const active = records.filter(function (employee) { return statusOf(employee) === "In Progress"; }).length;
+        const active = employees.filter(function (employee) { return statusOf(employee) === "In Progress"; }).length;
         const durations = completed.map(employeeDuration);
         const average = durations.length ? Math.round(durations.reduce(function (sum, value) { return sum + value; }, 0) / durations.length) : 0;
         const completionRate = records.length ? Math.round((completed.length / records.length) * 100) : 0;
@@ -159,7 +170,7 @@
         byId("overdueRate").textContent = overdueRate + "%";
         byId("overdueMeta").textContent = overdue + " overdue tasks";
         byId("activeOnboardings").textContent = active;
-        byId("activeMeta").textContent = records.length + " employees in range";
+        byId("activeMeta").textContent = employees.length + " total employees";
     }
 
     function renderTaskDistribution() {
@@ -323,7 +334,7 @@
         button.addEventListener("click", function () {
             document.querySelectorAll("[data-range]").forEach(function (item) { item.classList.remove("active"); });
             button.classList.add("active");
-            selectedRange = button.dataset.range === "custom" ? "custom" : Number(button.dataset.range);
+            selectedRange = ["custom", "all"].includes(button.dataset.range) ? button.dataset.range : Number(button.dataset.range);
             byId("customRange").hidden = selectedRange !== "custom";
             if (selectedRange !== "custom") renderAll();
         });

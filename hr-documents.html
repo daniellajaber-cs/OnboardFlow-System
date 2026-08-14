@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Review OnboardFlow employee onboarding documents">
+<title>Documents | OnboardFlow HR</title>
+<link rel="stylesheet" href="css/hr-team.css">
+<link rel="stylesheet" href="css/hr-documents.css">
+<link rel="stylesheet" href="css/shared-sidebar.css">
+<link rel="stylesheet" href="css/shared-typography.css">
+<link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="hr-dashboard.html">
+<span class="brand-mark">O</span>
+<span>OnboardFlow<small>HR Admin</small>
+</span>
+</a>
+<nav aria-label="HR navigation">
+<a href="hr-dashboard.html">
+<span>?</span>Dashboard</a>
+<a href="hr-team.html">
+<span>?</span>Team</a>
+<a href="hr-workflows.html">
+<span>?</span>Workflows</a>
+<a href="hr-tasks.html">
+<span>?</span>Tasks</a>
+<a class="active" href="hr-documents.html" aria-current="page">
+<span>?</span>Documents</a>
+<a href="hr-analytics.html">
+<span>?</span>Analytics</a>
+<a href="templates.html">
+<span>?</span>Templates</a>
+</nav>
+<button class="sidebar-logout" id="sidebarLogout" type="button">? <span>Logout</span>
+</button>
+</aside>
+<button class="backdrop" id="sidebarBackdrop" aria-label="Close menu" type="button">
+</button>
+<div class="page">
+<header class="topbar">
+<button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">?</button>
+<label class="top-search">
+<input id="topSearch" type="search" placeholder="Search documents or employees..." aria-label="Search documents">
+</label>
+<div class="topbar-actions">
+<button class="notification" aria-label="Notifications" type="button">?<i>
+</i>
+</button>
+<div class="profile">
+<span class="avatar" id="profileAvatar">RA</span>
+<span>
+<strong id="profileName">Rania Ali</strong>
+<small>HR</small>
+</span>
+</div>
+<button class="logout-button" id="logoutButton" type="button">Logout</button>
+</div>
+</header>
+<main>
+<section class="page-heading">
+<div>
+<p class="eyebrow">DOCUMENT OPERATIONS</p>
+<h1>Documents</h1>
+<p>Review employee onboarding documents, track completion, and resolve rejected submissions.</p>
+</div>
+<div class="heading-actions">
+<button class="button secondary" id="refreshButton" type="button">Refresh</button>
+<button class="button primary" id="reviewPendingButton" type="button">Review Pending</button>
+</div>
+</section>
+<div class="page-message" id="pageMessage" role="status" hidden>
+</div>
+<section class="document-kpis" id="summaryGrid" aria-label="Document summary">
+</section>
+<section class="pending-card" id="pendingReviewsSection">
+<header>
+<div>
+<h2>Documents Awaiting Review</h2>
+<p>Employee documents waiting for HR approval.</p>
+</div>
+</header>
+<div class="pending-list" id="pendingReviews">
+</div>
+</section>
+<section class="document-filter-panel" aria-label="Document filters">
+<div class="document-filter-grid">
+<div class="filter-group">
+<label for="documentSearch">Search</label>
+<div class="search-wrapper">
+<input id="documentSearch" type="search" placeholder="Search employees, documents, files...">
+</div>
+</div>
+<div class="filter-group">
+<label for="statusFilter">Status</label>
+<select id="statusFilter">
+<option value="">All Statuses</option>
+<option>Missing</option>
+<option>Pending Review</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="employeeFilter">Employee</label>
+<select id="employeeFilter">
+<option value="">All Employees</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="requirementFilter">Document Type</label>
+<select id="requirementFilter">
+<option value="">All Document Types</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="departmentFilter">Department</label>
+<select id="departmentFilter">
+<option value="">All Departments</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="requiredFilter">Requirement</label>
+<select id="requiredFilter">
+<option value="">All</option>
+<option value="required">Required Only</option>
+<option value="optional">Optional Only</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="sortFilter">Sort</label>
+<select id="sortFilter">
+<option value="newest">Uploaded Newest</option>
+<option value="oldest">Uploaded Oldest</option>
+<option value="employee">Employee A-Z</option>
+<option value="status">Status</option>
+<option value="document">Document Name</option>
+</select>
+</div>
+<div class="filter-group filter-clear">
+<label class="invisible-label">Actions</label>
+<button id="clearFiltersButton" type="button">Clear Filters</button>
+</div>
+</div>
+</section>
+<section class="table-card documents-table-card">
+<header>
+<div>
+<h2>All Employee Documents</h2>
+<p id="resultsSummary">Loading employee documents...</p>
+</div>
+</header>
+<div class="table-scroll">
+<table class="hr-documents-table">
+<thead>
+<tr>
+<th>Employee</th>
+<th>Document</th>
+<th>Required</th>
+<th>File</th>
+<th>Uploaded</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="documentsTableBody">
+<tr>
+<td colspan="7" class="empty-cell">Loading employee documents...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="completion-card">
+<header>
+<div>
+<h2>Employee Document Completion</h2>
+<p>Required-document submission progress by employee.</p>
+</div>
+</header>
+<div class="completion-list" id="employeeCompletion">
+</div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="modal" id="detailsModal" hidden>
+<button class="modal-backdrop" data-close-details type="button" aria-label="Close">
+</button>
+<section class="dialog document-dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+<header>
+<div>
+<p class="eyebrow">DOCUMENT DETAILS</p>
+<h2 id="detailsTitle">Document</h2>
+</div>
+<button class="close-button" data-close-details type="button">?</button>
+</header>
+<div class="modal-body" id="detailsContent">
+</div>
+<footer id="detailsActions">
+</footer>
+</section>
+</div>
+<div class="modal" id="rejectModal" hidden>
+<button class="modal-backdrop" data-close-reject type="button" aria-label="Close">
+</button>
+<section class="dialog reject-dialog" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
+<header>
+<div>
+<p class="eyebrow">REVIEW DOCUMENT</p>
+<h2 id="rejectTitle">Reject Document</h2>
+</div>
+<button class="close-button" data-close-reject type="button">?</button>
+</header>
+<form id="rejectForm">
+<div class="modal-body">
+<div class="reject-context" id="rejectContext">
+</div>
+<label class="reason-field">Rejection Reason<textarea id="rejectionReason" rows="5" minlength="5" placeholder="Explain why this document needs to be replaced.">
+</textarea>
+<small id="rejectionReasonError">
+</small>
+</label>
+<p class="modal-error" id="rejectError">
+</p>
+</div>
+<footer>
+<button class="button secondary" data-close-reject type="button">Cancel</button>
+<button class="button danger" id="rejectSubmit" type="submit">Reject Document</button>
+</footer>
+</form>
+</section>
+</div>
+<script src="js/shared-sidebar.js">
+</script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/hr-documents.js">
+</script>
+</body>
+</html>
+

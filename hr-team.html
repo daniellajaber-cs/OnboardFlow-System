@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Manage OnboardFlow employee onboarding records"><title>Team | OnboardFlow HR</title>
+<link rel="stylesheet" href="css/hr-team.css">
+<link rel="stylesheet" href="css/shared-sidebar.css">
+<link rel="stylesheet" href="css/shared-typography.css">
+<link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="hr-dashboard.html"><span class="brand-mark">O</span><span>OnboardFlow<small>HR Admin</small></span></a>
+        <nav aria-label="HR navigation"><a href="hr-dashboard.html"><span>⌂</span>Dashboard</a><a class="active" href="hr-team.html" aria-current="page"><span>♙</span>Team</a><a href="hr-workflows.html"><span>↻</span>Workflows</a><a href="hr-tasks.html"><span>✓</span>Tasks</a><a href="hr-documents.html"><span>▤</span>Documents</a><a href="hr-analytics.html"><span>⌁</span>Analytics</a><a href="templates.html"><span>◇</span>Templates</a></nav>
+        <button class="sidebar-logout" id="sidebarLogout" type="button">↪ <span>Logout</span></button>
+    </aside>
+    <button class="backdrop" id="sidebarBackdrop" aria-label="Close menu" type="button"></button>
+    <div class="page">
+<header class="topbar"><button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">☰</button><label class="top-search"><input id="topSearch" type="search" placeholder="Search employees..." aria-label="Search employees"></label><div class="topbar-actions"><button class="notification" aria-label="Notifications" type="button">♢<i></i></button><div class="profile"><span class="avatar" id="profileAvatar">RA</span><span><strong id="profileName">Rania Ali</strong><small>HR</small></span></div><button class="logout-button" id="logoutButton" type="button">Logout</button></div></header>
+        <main>
+            <section class="page-heading"><div><p class="eyebrow">EMPLOYEE MANAGEMENT</p><h1>Team</h1><p>Manage employee onboarding records, assignments, and progress.</p></div><div class="heading-actions"><button class="button secondary" id="refreshButton" type="button">↻ Refresh</button><button class="button primary" id="addEmployeeButton" type="button">＋ Add Employee</button></div></section>
+            <div class="page-message" id="pageMessage" role="status" hidden></div>
+            <section class="kpi-grid" id="summaryGrid" aria-label="Team summary"></section>
+            <section class="filter-card" aria-label="Employee filters">
+<label class="filter-search"><input id="employeeSearch" type="search" placeholder="Search name, email, position, department..." aria-label="Search employee records"></label>
+                <label><span>Status</span><select id="statusFilter"><option value="">All Statuses</option><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
+                <label><span>Department</span><select id="departmentFilter"><option value="">All Departments</option></select></label>
+                <label><span>Manager</span><select id="managerFilter"><option value="">All Managers</option></select></label>
+                <label><span>Template</span><select id="templateFilter"><option value="">All Templates</option></select></label>
+                <label><span>Sort</span><select id="sortFilter"><option value="name">Name A-Z</option><option value="start-asc">Start Date Earliest</option><option value="start-desc">Start Date Latest</option><option value="status">Status</option><option value="recent">Recently Added</option></select></label>
+                <button class="clear-button" id="clearFiltersButton" type="button">Clear Filters</button>
+            </section>
+            <section class="table-card"><header><div><h2>Employee Onboarding Records</h2><p id="resultsSummary">Loading employee onboarding records...</p></div></header><div class="table-scroll"><table><thead><tr><th>Employee</th><th>Position</th><th>Department</th><th>Manager</th><th>Start Date</th><th>Template</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employeeTableBody"><tr><td colspan="9" class="empty-cell">Loading employee onboarding records...</td></tr></tbody></table></div></section>
+        </main>
+    </div>
+</div>
+
+<div class="modal" id="employeeModal" hidden><button class="modal-backdrop" data-close-employee type="button" aria-label="Close employee form"></button><section class="dialog form-dialog" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle"><header><div><p class="eyebrow" id="employeeModalLabel">NEW ONBOARDING RECORD</p><h2 id="employeeModalTitle">Add Employee</h2></div><button class="close-button" data-close-employee type="button" aria-label="Close">×</button></header><form id="employeeForm" novalidate><input id="employeeId" type="hidden">
+    <fieldset><legend>Personal Information</legend><div class="form-grid"><label>Full Name<input id="fullName" type="text" autocomplete="name"><small id="fullNameError"></small></label><label>Personal Email<input id="email" type="email" autocomplete="email"><small id="emailError"></small></label><label>Phone<input id="phone" type="tel" autocomplete="tel"><small id="phoneError"></small></label></div></fieldset>
+    <fieldset><legend>Employment Details</legend><div class="form-grid"><label>Position<input id="position" type="text"><small id="positionError"></small></label><label>Department<input id="department" type="text"><small id="departmentError"></small></label><label>Manager<select id="manager"><option value="">Not Assigned</option></select><small id="managerError"></small></label><label>Start Date<input id="startDate" type="date"><small id="startDateError"></small></label></div></fieldset>
+    <fieldset><legend>Work Account</legend><div class="form-grid"><label>Work Email<input id="workEmail" type="email"><small id="workEmailError"></small></label><label id="passwordField">Temporary Password<input id="password" type="password" minlength="6"><small id="passwordError"></small></label></div></fieldset>
+    <fieldset><legend>Onboarding</legend><div class="form-grid"><label>Template<select id="template"><option value="">Select a template</option></select><small id="templateError"></small></label><label>Status<select id="status"><option>Not Started</option><option>In Progress</option><option>Completed</option></select><small id="statusError"></small></label></div></fieldset>
+    <p class="form-error" id="formError" role="alert"></p><footer><button class="button secondary" data-close-employee type="button">Cancel</button><button class="button primary" id="employeeSubmit" type="submit">Add Employee</button></footer>
+</form></section></div>
+
+<div class="modal" id="detailsModal" hidden><button class="modal-backdrop" data-close-details type="button" aria-label="Close employee details"></button><section class="dialog details-dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle"><header><div><p class="eyebrow">EMPLOYEE DETAILS</p><h2 id="detailsTitle">Employee</h2></div><button class="close-button" data-close-details type="button" aria-label="Close">×</button></header><div id="detailsContent"></div><footer><button class="button secondary" data-close-details type="button">Close</button><button class="button secondary" id="detailsEditButton" type="button">Edit Onboarding</button><a class="button primary" id="workflowLink" href="hr-workflows.html">View Workflow</a></footer></section></div>
+<script src="js/shared-sidebar.js"></script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/hr-team.js"></script>
+</body>
+</html>

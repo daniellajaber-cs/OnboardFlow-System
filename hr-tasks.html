@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Manage OnboardFlow employee onboarding tasks">
+<title>Tasks | OnboardFlow HR</title>
+<link rel="stylesheet" href="css/hr-team.css">
+<link rel="stylesheet" href="css/hr-tasks.css">
+<link rel="stylesheet" href="css/shared-sidebar.css">
+<link rel="stylesheet" href="css/shared-typography.css">
+<link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="hr-dashboard.html">
+<span class="brand-mark">O</span>
+<span>OnboardFlow<small>HR Admin</small>
+</span>
+</a>
+<nav aria-label="HR navigation">
+<a href="hr-dashboard.html">
+<span>?</span>Dashboard</a>
+<a href="hr-team.html">
+<span>?</span>Team</a>
+<a href="hr-workflows.html">
+<span>?</span>Workflows</a>
+<a class="active" href="hr-tasks.html" aria-current="page">
+<span>?</span>Tasks</a>
+<a href="hr-documents.html">
+<span>?</span>Documents</a>
+<a href="hr-analytics.html">
+<span>?</span>Analytics</a>
+<a href="templates.html">
+<span>?</span>Templates</a>
+</nav>
+<button class="sidebar-logout" id="sidebarLogout" type="button">? <span>Logout</span>
+</button>
+</aside>
+<button class="backdrop" id="sidebarBackdrop" aria-label="Close menu" type="button">
+</button>
+<div class="page">
+<header class="topbar">
+<button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">?</button>
+<label class="top-search">
+<input id="topSearch" type="search" placeholder="Search tasks or employees..." aria-label="Search tasks">
+</label>
+<div class="topbar-actions">
+<button class="notification" aria-label="Notifications" type="button">?<i>
+</i>
+</button>
+<div class="profile">
+<span class="avatar" id="profileAvatar">RA</span>
+<span>
+<strong id="profileName">Rania Ali</strong>
+<small>HR</small>
+</span>
+</div>
+<button class="logout-button" id="logoutButton" type="button">Logout</button>
+</div>
+</header>
+<main>
+<section class="page-heading">
+<div>
+<p class="eyebrow">TASK OPERATIONS</p>
+<h1>Tasks</h1>
+<p>Manage employee onboarding tasks, priorities, deadlines, and completion.</p>
+</div>
+<div class="heading-actions">
+<button class="button secondary" id="refreshButton" type="button">Refresh</button>
+<button class="button primary" id="addTaskButton" type="button">Add Task</button>
+</div>
+</section>
+<div class="page-message" id="pageMessage" role="status" hidden>
+</div>
+<section class="task-kpi-grid" id="summaryGrid" aria-label="Task summary">
+</section>
+<section class="task-filter-panel" aria-label="Task filters">
+<div class="task-filter-grid">
+<div class="filter-group task-search">
+<label for="taskSearch">Search</label>
+<div class="search-wrapper">
+<input id="taskSearch" type="search" placeholder="Search tasks or employees...">
+</div>
+</div>
+<div class="filter-group">
+<label for="statusFilter">Status</label>
+<select id="statusFilter">
+<option value="">All Statuses</option>
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+<option>Overdue</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="priorityFilter">Priority</label>
+<select id="priorityFilter">
+<option value="">All Priorities</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Urgent</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="employeeFilter">Employee</label>
+<select id="employeeFilter">
+<option value="">All Employees</option>
+</select>
+</div>
+</div>
+<div class="task-filter-grid task-filter-grid--secondary">
+<div class="filter-group">
+<label for="departmentFilter">Department</label>
+<select id="departmentFilter">
+<option value="">All Departments</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="hrFilter">HR Focus</label>
+<select id="hrFilter">
+<option value="">All Tasks</option>
+<option value="hr">HR Tasks Only</option>
+<option value="non-hr">Non-HR Tasks</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="dueFilter">Due Date</label>
+<select id="dueFilter">
+<option value="">All Dates</option>
+<option value="today">Due Today</option>
+<option value="week">Due This Week</option>
+<option value="overdue">Overdue</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="sortFilter">Sort</label>
+<select id="sortFilter">
+<option value="due-asc">Due Date Earliest</option>
+<option value="due-desc">Due Date Latest</option>
+<option value="priority">Priority High to Low</option>
+<option value="employee">Employee A-Z</option>
+<option value="status">Status</option>
+<option value="recent">Recently Added</option>
+</select>
+</div>
+<div class="filter-group filter-clear">
+<label class="invisible-label">Actions</label>
+<button id="clearFiltersButton" type="button">Clear Filters</button>
+</div>
+</div>
+</section>
+<section class="hr-action-card">
+<header class="hr-action-header">
+<div>
+<h2>HR Action Required</h2>
+<p>Priority HR-owned tasks that need attention.</p>
+</div>
+</header>
+<div id="hrActionItems" class="hr-action-list">
+</div>
+</section>
+<section class="task-board" aria-label="Task board">
+<article class="board-column">
+<header>
+<span>Pending</span>
+<strong id="pendingCount">0</strong>
+</header>
+<div id="pendingColumn" class="board-list">
+</div>
+</article>
+<article class="board-column">
+<header>
+<span>In Progress</span>
+<strong id="inProgressCount">0</strong>
+</header>
+<div id="inProgressColumn" class="board-list">
+</div>
+</article>
+<article class="board-column">
+<header>
+<span>Completed</span>
+<strong id="completedCount">0</strong>
+</header>
+<div id="completedColumn" class="board-list">
+</div>
+</article>
+</section>
+<section class="table-card task-table-card">
+<header>
+<div>
+<h2>All Onboarding Tasks</h2>
+<p id="resultsSummary">Loading onboarding tasks...</p>
+</div>
+</header>
+<div class="table-scroll task-table-wrapper">
+<table class="tasks-table">
+<thead>
+<tr>
+<th>Task</th>
+<th>Employee</th>
+<th>Employee Department</th>
+<th>Responsible Department</th>
+<th>Priority</th>
+<th>Due Date</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="taskTableBody">
+<tr>
+<td colspan="8" class="empty-cell">Loading onboarding tasks...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="modal" id="taskModal" hidden>
+<button class="modal-backdrop" data-close-task type="button" aria-label="Close">
+</button>
+<section class="dialog task-dialog" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+<header>
+<div>
+<p class="eyebrow" id="taskModalLabel">NEW ONBOARDING TASK</p>
+<h2 id="taskModalTitle">Create Onboarding Task</h2>
+</div>
+<button class="close-button" data-close-task type="button">?</button>
+</header>
+<form id="taskForm" novalidate>
+<input id="taskId" type="hidden">
+<div class="modal-body task-form-grid">
+<label>Employee<select id="taskEmployee">
+<option value="">Select an employee</option>
+</select>
+<small id="taskEmployeeError">
+</small>
+</label>
+<label>Task Title<input id="taskTitle" type="text" maxlength="150">
+<small id="taskTitleError">
+</small>
+</label>
+<label>Responsible Department<select id="taskDepartment">
+<option value="">Select department</option>
+<option>HR</option>
+<option>IT</option>
+<option>Manager</option>
+<option>Engineering</option>
+<option>Marketing</option>
+<option>Finance</option>
+<option>Operations</option>
+<option>Other</option>
+</select>
+<small id="taskDepartmentError">
+</small>
+</label>
+<label>Priority<select id="taskPriority">
+<option value="">Select priority</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Urgent</option>
+</select>
+<small id="taskPriorityError">
+</small>
+</label>
+<label>Due Date<input id="taskDueDate" type="date">
+<small id="taskDueDateError">
+</small>
+</label>
+<label>Status<select id="taskStatus">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+<small id="taskStatusError">
+</small>
+</label>
+<p class="modal-error" id="formError">
+</p>
+</div>
+<footer>
+<button class="button secondary" data-close-task type="button">Cancel</button>
+<button class="button primary" id="taskSubmit" type="submit">Create Task</button>
+</footer>
+</form>
+</section>
+</div>
+<div class="modal" id="detailsModal" hidden>
+<button class="modal-backdrop" data-close-details type="button" aria-label="Close">
+</button>
+<section class="dialog details-dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+<header>
+<div>
+<p class="eyebrow">TASK DETAILS</p>
+<h2 id="detailsTitle">Task</h2>
+</div>
+<button class="close-button" data-close-details type="button">?</button>
+</header>
+<div class="modal-body" id="detailsContent">
+</div>
+<footer id="detailsActions">
+</footer>
+</section>
+</div>
+<script src="js/shared-sidebar.js">
+</script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/hr-tasks.js">
+</script>
+</body>
+</html>
+

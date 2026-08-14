@@ -35,6 +35,18 @@
         try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); }
         catch (error) { localStorage.removeItem(STORAGE_KEY); return null; }
     }
+    function identityHeaders(json) {
+        const user = readUser() || {};
+        const headers = { Accept: "application/json", "X-OnboardFlow-User-Email": user.email || "", "X-OnboardFlow-User-Role": user.role || "" };
+        if (json) headers["Content-Type"] = "application/json";
+        return headers;
+    }
+    function loadErrorMessage(error) {
+        if (error.status === 401 || error.status === 403) return "Your Employee session could not be verified.";
+        if (error.status === 404) return "Your employee onboarding profile has not been created yet.";
+        if (error.status >= 500) return "Unable to load your onboarding information.";
+        return "Unable to connect to the OnboardFlow backend.";
+    }
     function protectEmployeePage() {
         const user = readUser();
         if (!user) { window.location.replace("login.html"); return null; }
@@ -206,7 +218,7 @@
     async function readJson(response) {
         let data = null;
         try { data = await response.json(); } catch (error) { data = null; }
-        if (!response.ok) throw new Error((data && (data.message || data.error)) || "Request failed.");
+        if (!response.ok) { const error = new Error((data && (data.message || data.error)) || "Request failed."); error.status = response.status; throw error; }
         return data;
     }
     async function uploadDocument(event) {
@@ -220,7 +232,7 @@
         const formData = new FormData();
         formData.append("document", selectedFile);
         try {
-            await readJson(await fetch(API_URL + "/" + requirement.requirementId + "/upload", { method: "POST", body: formData }));
+            await readJson(await fetch(API_URL + "/" + requirement.requirementId + "/upload", { method: "POST", headers: identityHeaders(false), body: formData }));
             closeUploadModal();
             await loadDocuments(true);
             showSuccessMessage(replacing ? "Document replaced successfully and sent for review." : "Document uploaded successfully and sent for review.");
@@ -232,20 +244,26 @@
             submit.textContent = "Upload Document";
         }
     }
-    function viewDocument(documentId, mimeType, forceDownload) {
+    async function viewDocument(documentId, mimeType, forceDownload) {
         const url = API_URL + "/" + encodeURIComponent(documentId) + "/download";
-        if (!forceDownload && (/^image\//.test(mimeType) || mimeType === "application/pdf")) {
-            const opened = window.open(url, "_blank", "noopener");
-            if (!opened) showMessage("Unable to open the selected document.", true);
-        } else {
+        try {
+            const response = await fetch(url, { headers: identityHeaders(false) });
+            if (!response.ok) { const error = new Error("Unable to open the selected document."); error.status = response.status; throw error; }
+            const objectUrl = URL.createObjectURL(await response.blob());
+            if (!forceDownload && (/^image\//.test(mimeType) || mimeType === "application/pdf")) window.open(objectUrl, "_blank", "noopener");
+            else {
             const link = document.createElement("a");
-            link.href = url; link.click();
+                link.href = objectUrl; link.download = "document"; link.click();
+            }
+            setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 60000);
+        } catch (error) {
+            showMessage(error.message || "Unable to open the selected document.", true);
         }
     }
     async function deleteDocument(documentId) {
         if (!window.confirm("Are you sure you want to remove this uploaded document?")) return;
         try {
-            await readJson(await fetch(API_URL + "/" + encodeURIComponent(documentId), { method: "DELETE" }));
+            await readJson(await fetch(API_URL + "/" + encodeURIComponent(documentId), { method: "DELETE", headers: identityHeaders(false) }));
             await loadDocuments(true);
             showSuccessMessage("Document removed successfully.");
         } catch (error) {
@@ -266,16 +284,17 @@
         byId("documentChecklist").innerHTML = '<p class="empty-state">Loading your documents...</p>';
         byId("recentUploads").innerHTML = '<p class="empty-state">Loading your documents...</p>';
     }
-    function showErrorState() {
+    function showErrorState(error) {
         renderSummary({});
-        byId("documentChecklist").innerHTML = '<p class="empty-state">Unable to load your documents. Please make sure the backend server is running.</p>';
+        document.querySelectorAll(".kpi-card__value").forEach(function (value) { value.textContent = "—"; });
+        byId("documentChecklist").innerHTML = '<p class="empty-state">Your documents are currently unavailable.</p>';
         byId("recentUploads").innerHTML = '<p class="empty-state">Uploads are unavailable.</p>';
-        showMessage("Unable to load your documents. Please make sure the backend server is running.", true);
+        showMessage(loadErrorMessage(error), true);
     }
     async function loadDocuments(silent) {
         if (!silent) showLoadingState();
         try {
-            const data = await readJson(await fetch(API_URL, { headers: { Accept: "application/json" } }));
+            const data = await readJson(await fetch(API_URL, { headers: identityHeaders(false) }));
             if (!data.employee || !data.summary || !Array.isArray(data.documents)) throw new Error("Unexpected documents response.");
             documentsData = data;
             visibleDocuments = data.documents.slice();
@@ -286,7 +305,7 @@
             renderRecentUploads();
         } catch (error) {
             console.error("Documents load error:", error);
-            showErrorState();
+            showErrorState(error);
         }
     }
     function logout() { localStorage.removeItem(STORAGE_KEY); window.location.href = "login.html"; }

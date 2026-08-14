@@ -48,6 +48,17 @@
         window.location.replace(ROLE_PAGES[userRole] || "login.html");
         return;
     }
+    function identityHeaders(json) {
+        const headers = { Accept: "application/json", "X-OnboardFlow-User-Email": user.email, "X-OnboardFlow-User-Role": user.role };
+        if (json) headers["Content-Type"] = "application/json";
+        return headers;
+    }
+    function loadErrorMessage(error) {
+        if (error.status === 401 || error.status === 403) return "Your Employee session could not be verified.";
+        if (error.status === 404) return "Your employee onboarding profile has not been created yet.";
+        if (error.status >= 500) return "Unable to load your onboarding information.";
+        return "Unable to connect to the OnboardFlow backend.";
+    }
 
     function statusSlug(value) {
         return String(value || "Pending").trim().toLowerCase().replace(/\s+/g, "-");
@@ -180,13 +191,13 @@
     async function readJson(response) {
         let data = null;
         try { data = await response.json(); } catch (error) { data = null; }
-        if (!response.ok) throw new Error((data && (data.message || data.error)) || "Request failed.");
+        if (!response.ok) { const error = new Error((data && (data.message || data.error)) || "Request failed."); error.status = response.status; throw error; }
         return data;
     }
     async function loadOnboarding() {
         setMessage("");
         try {
-            const data = await readJson(await fetch(API_URL, { headers: { Accept: "application/json" } }));
+            const data = await readJson(await fetch(API_URL, { headers: identityHeaders(false) }));
             if (!data || !data.employee || !data.summary || !Array.isArray(data.steps) || !Array.isArray(data.tasks)) {
                 throw new Error("The onboarding API returned an unexpected response.");
             }
@@ -204,8 +215,10 @@
             byId("employeeDetails").innerHTML = "";
             renderTemplate(null);
             renderSummary({ totalSteps: 0, completedSteps: 0, pendingSteps: 0, progress: 0 });
+            document.querySelectorAll("#summaryMetrics strong").forEach(function (value) { value.textContent = "—"; });
+            byId("stepSummary").textContent = "Onboarding progress is unavailable";
             renderSearchResults();
-            setMessage("Unable to load your onboarding details. Please make sure the backend server is running.");
+            setMessage(loadErrorMessage(error));
         }
     }
     async function markComplete(taskId, button) {
@@ -215,7 +228,7 @@
         try {
             await readJson(await fetch(TASK_STATUS_URL + encodeURIComponent(taskId) + "/status", {
                 method: "PUT",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                headers: identityHeaders(true),
                 body: JSON.stringify({ status: "Completed" })
             }));
             await loadOnboarding();

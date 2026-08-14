@@ -7,6 +7,10 @@
     <title>Team Management | OnboardFlow</title>
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/employees.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
 </head>
 <body>
     <div class="dashboard-shell">
@@ -60,7 +64,7 @@
                 </section>
 
                 <section class="employee-card filter-card" aria-label="Search and filter employees">
-                    <label class="team-search"><span aria-hidden="true">⌕</span><input id="employeeSearch" type="search" placeholder="Search by name, email, or position" aria-label="Search employees"></label>
+                    <label class="team-search"><input id="employeeSearch" type="search" placeholder="Search by name, email, or position" aria-label="Search employees"></label>
                     <label><span>Department</span><select id="departmentFilter"><option value="">All departments</option></select></label>
                     <label><span>Status</span><select id="statusFilter"><option value="">All statuses</option><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
                 </section>
@@ -116,6 +120,9 @@
         </div>
         <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
     </div>
+    <script src="js/shared-sidebar.js"></script>
+    <script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
     <script src="js/employees.js"></script>
 </body>
 </html>

@@ -1,0 +1,177 @@
+:root {
+    --app-sidebar-width: 276px;
+}
+
+.app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--app-sidebar-width);
+    min-width: var(--app-sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.app-main {
+    margin-left: var(--app-sidebar-width);
+    width: calc(100% - var(--app-sidebar-width));
+    min-width: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.app-sidebar .sidebar-brand {
+    flex: 0 0 86px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid #eef2f6;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.app-sidebar .sidebar-brand-name {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+}
+.app-sidebar .sidebar-brand-name:hover { color: #0f172a; text-decoration: none; }
+
+.app-sidebar .sidebar-navigation {
+    flex: 1;
+    min-height: 0;
+    padding: 20px 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+}
+.app-sidebar .sidebar-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.app-sidebar .sidebar-nav-link {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 14px;
+    border-radius: 11px;
+    box-sizing: border-box;
+    color: #334155;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+}
+.app-sidebar .sidebar-nav-link:hover { background: #f5f8fc; color: #2563eb; }
+.app-sidebar .sidebar-nav-link.active {
+    background: #eaf2ff;
+    color: #2563eb;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #2563eb;
+}
+.app-sidebar .sidebar-nav-icon,
+.app-sidebar .sidebar-footer-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+.app-sidebar .sidebar-nav-icon { font-size: 15px; }
+.app-sidebar .sidebar-nav-icon svg,
+.app-sidebar .sidebar-footer-icon svg { width: 18px; height: 18px; display: block; }
+.app-sidebar .sidebar-nav-text { min-width: 0; white-space: nowrap; }
+
+.app-sidebar .sidebar-footer {
+    flex: 0 0 auto;
+    padding: 14px 12px 18px;
+    border-top: 1px solid #eef2f6;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.app-sidebar .sidebar-footer-link {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #64748b;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.app-sidebar .sidebar-footer-link:hover { background: #f5f7fa; color: #2563eb; }
+.app-sidebar .sidebar-footer-link.active { background: #eaf2ff; color: #2563eb; font-weight: 700; }
+.app-sidebar .sidebar-footer-link.disabled { opacity: .45; pointer-events: none; }
+
+.sidebar-overlay,
+.sidebar-backdrop,
+.backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+    z-index: 900;
+}
+
+@media (max-width: 900px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        box-shadow: 8px 0 28px rgba(15, 23, 42, .12);
+    }
+    .app-sidebar.sidebar-open,
+    body.sidebar-open .app-sidebar { transform: translateX(0); }
+    .app-main { margin-left: 0; width: 100%; }
+    .app-sidebar .sidebar-brand { padding: 0 22px; }
+    .app-sidebar .sidebar-brand-name { font-size: 21px; }
+    .menu-toggle,
+    .menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    body.sidebar-open .sidebar-overlay,
+    body.sidebar-open .sidebar-backdrop,
+    body.sidebar-open .backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+}

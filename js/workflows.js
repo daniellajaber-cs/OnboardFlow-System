@@ -2,10 +2,12 @@
     "use strict";
 
     const API_URL = "http://localhost:5000/api/employees";
+    const TASKS_API_URL = "http://localhost:5000/api/tasks";
     const STORAGE_KEY = "onboardflowUser";
     const ROLE_PAGES = { Admin: "admin-dashboard.html", HR: "hr-dashboard.html", Manager: "manager-dashboard.html", Employee: "employee-dashboard.html" };
     const ROLE_LABELS = { Admin: "Admin Portal", HR: "HR Admin", Manager: "Manager Portal", Employee: "Employee Portal" };
     let employees = [];
+    let tasks = [];
 
     const byId = function (id) { return document.getElementById(id); };
 
@@ -29,6 +31,14 @@
         return;
     }
 
+    const nativeFetch = window.fetch.bind(window);
+    function authFetch(url, options) {
+        options = options || {};
+        options.headers = Object.assign({}, options.headers || {}, { "X-OnboardFlow-User-Email": user.email, "X-OnboardFlow-User-Role": user.role });
+        return nativeFetch(url, options);
+    }
+    const fetch = authFetch;
+
     function initials(name) {
         return String(name || "User").trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join("").toUpperCase() || "U";
     }
@@ -39,8 +49,10 @@
         byId("profileName").textContent = name;
         byId("profileRole").textContent = role;
         byId("profileAvatar").textContent = initials(name);
-        byId("dashboardLink").href = ROLE_PAGES[role];
-        byId("sidebarRole").textContent = ROLE_LABELS[role];
+        const dashboardLink = byId("dashboardLink");
+        const sidebarRole = byId("sidebarRole");
+        if (dashboardLink) dashboardLink.href = ROLE_PAGES[role];
+        if (sidebarRole) sidebarRole.textContent = ROLE_LABELS[role];
     }
 
     function logout() {
@@ -67,9 +79,21 @@
             .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
-    function progressFor(status) {
-        if (status === "Completed") return 100;
-        if (status === "In Progress") return 60;
+    function tasksFor(employee) {
+        return tasks.filter(function (task) {
+            return Number(task.EmployeeId) === Number(employee.Id) ||
+                (!task.EmployeeId && String(task.EmployeeName || "") === String(employee.FullName || ""));
+        });
+    }
+
+    function progressFor(employee) {
+        const workflowTasks = tasksFor(employee);
+        if (workflowTasks.length) {
+            const completed = workflowTasks.filter(function (task) { return task.Status === "Completed"; }).length;
+            return Math.round((completed / workflowTasks.length) * 100);
+        }
+        if (employee.Status === "Completed") return 100;
+        if (employee.Status === "In Progress") return 60;
         return 0;
     }
 
@@ -118,7 +142,7 @@
     }
 
     function stepList(progress) {
-        const steps = ["Account & access", "Equipment provisioning", "Team introduction"];
+        const steps = [];
         return steps.map(function (step, index) {
             const done = progress >= (index + 1) * 33;
             return '<li class="' + (done ? "done" : "") + '"><i>' + (done ? "✓" : "") + "</i>" + step + "</li>";
@@ -132,7 +156,7 @@
             return;
         }
         grid.innerHTML = visible.map(function (employee) {
-            const progress = progressFor(employee.Status);
+            const progress = progressFor(employee);
             const status = employee.Status || "Not Started";
             return '<article class="journey-card"><div class="journey-card__header"><span class="journey-avatar">' + escapeHtml(initials(employee.FullName)) +
                 '</span><span class="journey-person"><strong>' + escapeHtml(employee.FullName || "Unnamed employee") + "</strong><small>" +
@@ -151,7 +175,7 @@
             return;
         }
         body.innerHTML = visible.map(function (employee) {
-            const progress = progressFor(employee.Status);
+            const progress = progressFor(employee);
             const status = employee.Status || "Not Started";
             return '<tr><td><div class="workflow-table__person"><span class="journey-avatar">' + escapeHtml(initials(employee.FullName)) +
                 "</span><span><strong>" + escapeHtml(employee.FullName || "Unnamed employee") + "</strong><small>" +
@@ -174,11 +198,15 @@
         refreshButton.disabled = true;
         byId("workflowMessage").hidden = true;
         try {
-            const response = await fetch(API_URL, { headers: { Accept: "application/json" } });
-            if (!response.ok) throw new Error("Employee API returned status " + response.status);
-            const data = await response.json();
-            if (!Array.isArray(data)) throw new Error("Employee API returned an unexpected response.");
-            employees = data;
+            const responses = await Promise.all([
+                fetch(API_URL, { headers: { Accept: "application/json" } }),
+                fetch(TASKS_API_URL, { headers: { Accept: "application/json" } })
+            ]);
+            if (!responses[0].ok || !responses[1].ok) throw new Error("Workflow APIs returned status " + responses[0].status + "/" + responses[1].status);
+            const data = await Promise.all([responses[0].json(), responses[1].json()]);
+            if (!Array.isArray(data[0]) || !Array.isArray(data[1])) throw new Error("Workflow APIs returned an unexpected response.");
+            employees = data[0].filter(function (employee) { return String(employee.Role || "").toLowerCase() === "employee"; });
+            tasks = data[1];
             updateSummary();
             populateFilter("templateFilter", employees.map(function (employee) { return employee.Template; }), "templates");
             populateFilter("departmentFilter", employees.map(function (employee) { return employee.Department; }), "departments");
@@ -190,6 +218,7 @@
             }
         } catch (error) {
             employees = [];
+            tasks = [];
             updateSummary();
             byId("workflowCardGrid").innerHTML = '<div class="workflow-empty">Unable to load workflow journeys. Make sure the backend server is running.</div>';
             byId("workflowTableBody").innerHTML = '<tr><td colspan="7" class="workflow-empty-cell">Workflow data is currently unavailable.</td></tr>';

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Manage OnboardFlow employee onboarding workflows">
+<title>Workflows | OnboardFlow HR</title>
+<link rel="stylesheet" href="css/hr-team.css">
+<link rel="stylesheet" href="css/hr-workflows.css">
+<link rel="stylesheet" href="css/shared-sidebar.css">
+<link rel="stylesheet" href="css/shared-typography.css">
+<link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="hr-dashboard.html">
+<span class="brand-mark">O</span>
+<span>OnboardFlow<small>HR Admin</small>
+</span>
+</a>
+<nav aria-label="HR navigation">
+<a href="hr-dashboard.html">
+<span>?</span>Dashboard</a>
+<a href="hr-team.html">
+<span>?</span>Team</a>
+<a class="active" href="hr-workflows.html" aria-current="page">
+<span>?</span>Workflows</a>
+<a href="hr-tasks.html">
+<span>?</span>Tasks</a>
+<a href="hr-documents.html">
+<span>?</span>Documents</a>
+<a href="hr-analytics.html">
+<span>?</span>Analytics</a>
+<a href="templates.html">
+<span>?</span>Templates</a>
+</nav>
+<button class="sidebar-logout" id="sidebarLogout" type="button">? <span>Logout</span>
+</button>
+</aside>
+<button class="backdrop" id="sidebarBackdrop" aria-label="Close menu" type="button">
+</button>
+<div class="page">
+<header class="topbar">
+<button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">?</button>
+<label class="top-search">
+<input id="topSearch" type="search" placeholder="Search workflows or employees..." aria-label="Search workflows">
+</label>
+<div class="topbar-actions">
+<button class="notification" aria-label="Notifications" type="button">?<i>
+</i>
+</button>
+<div class="profile">
+<span class="avatar" id="profileAvatar">RA</span>
+<span>
+<strong id="profileName">Rania Ali</strong>
+<small>HR</small>
+</span>
+</div>
+<button class="logout-button" id="logoutButton" type="button">Logout</button>
+</div>
+</header>
+<main>
+<section class="page-heading">
+<div>
+<p class="eyebrow">ONBOARDING OPERATIONS</p>
+<h1>Workflows</h1>
+<p>Manage onboarding journeys, track progress, and resolve workflow issues.</p>
+</div>
+<div class="heading-actions">
+<button class="button secondary" id="refreshButton" type="button">Refresh</button>
+<button class="button primary" id="startWorkflowButton" type="button">Start Onboarding</button>
+</div>
+</section>
+<div class="page-message" id="pageMessage" role="status" hidden>
+</div>
+<section class="kpi-grid" id="summaryGrid" aria-label="Workflow summary">
+</section>
+<div class="workflow-filter-panel" aria-label="Workflow filters">
+    <div class="workflow-filter-grid">
+        <div class="filter-group filter-search">
+            <label for="workflowSearch">Search</label>
+            <div class="search-input-wrapper">
+<input id="workflowSearch" type="search" placeholder="Search employees, managers, templates..." aria-label="Search onboarding workflows">
+</div>
+        </div>
+        <div class="filter-group">
+<label for="statusFilter">Status</label>
+<select id="statusFilter">
+<option value="">All Statuses</option>
+<option>Not Started</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+</div>
+        <div class="filter-group">
+<label for="departmentFilter">Department</label>
+<select id="departmentFilter">
+<option value="">All Departments</option>
+</select>
+</div>
+        <div class="filter-group">
+<label for="managerFilter">Manager</label>
+<select id="managerFilter">
+<option value="">All Managers</option>
+</select>
+</div>
+        <div class="filter-group">
+<label for="templateFilter">Template</label>
+<select id="templateFilter">
+<option value="">All Templates</option>
+</select>
+</div>
+        <div class="filter-group">
+<label for="attentionFilter">Attention</label>
+<select id="attentionFilter">
+<option value="">All Workflows</option>
+<option value="attention">Needs Attention</option>
+<option value="track">No Issues</option>
+</select>
+</div>
+        <div class="filter-group">
+<label for="sortFilter">Sort</label>
+<select id="sortFilter">
+<option value="start-asc">Start Date Earliest</option>
+<option value="start-desc">Start Date Latest</option>
+<option value="progress-asc">Progress Low to High</option>
+<option value="progress-desc">Progress High to Low</option>
+<option value="name">Name A-Z</option>
+<option value="attention">Needs Attention First</option>
+</select>
+</div>
+        <div class="filter-group filter-clear">
+<label class="invisible-filter-label" for="clearFiltersButton">Actions</label>
+<button class="clear-button" id="clearFiltersButton" type="button">Clear Filters</button>
+</div>
+    </div>
+</div>
+<section class="workflow-card-grid" id="workflowCardGrid" aria-label="Employee onboarding workflows">
+<p class="workflow-empty">Loading onboarding workflows...</p>
+</section>
+<section class="table-card workflow-table-card">
+<header>
+<div>
+<h2>All Onboarding Workflows</h2>
+<p id="resultsSummary">Loading onboarding workflows...</p>
+</div>
+</header>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Employee</th>
+<th>Department</th>
+<th>Manager</th>
+<th>Template</th>
+<th>Start Date</th>
+<th>Progress</th>
+<th>Tasks</th>
+<th>Status</th>
+<th>Attention</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="workflowTableBody">
+<tr>
+<td colspan="10" class="empty-cell">Loading onboarding workflows...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="modal" id="startModal" hidden>
+<button class="modal-backdrop" data-close-start type="button" aria-label="Close">
+</button>
+<section class="dialog compact-dialog" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+<header>
+<div>
+<p class="eyebrow">BEGIN JOURNEY</p>
+<h2 id="startTitle">Start Employee Onboarding</h2>
+</div>
+<button class="close-button" data-close-start type="button">?</button>
+</header>
+<form id="startForm">
+<div class="modal-body">
+<label class="modal-field">Employee<select id="startEmployee">
+<option value="">Select an employee</option>
+</select>
+</label>
+<label class="modal-field">Template<select id="startTemplate">
+<option value="">Select a template</option>
+</select>
+</label>
+<div class="context-grid">
+<div>
+<small>Manager</small>
+<strong id="startManager">Select an employee</strong>
+</div>
+<div>
+<small>Start Date</small>
+<strong id="startDate">Not set</strong>
+</div>
+<div>
+<small>Duration</small>
+<strong id="startDuration">Not set</strong>
+</div>
+<div>
+<small>Template Steps</small>
+<strong id="startSteps">Not set</strong>
+</div>
+</div>
+<p class="modal-error" id="startError">
+</p>
+</div>
+<footer>
+<button class="button secondary" data-close-start type="button">Cancel</button>
+<button class="button primary" id="startSubmit" type="submit">Start Onboarding</button>
+</footer>
+</form>
+</section>
+</div>
+
+<div class="modal" id="detailsModal" hidden>
+<button class="modal-backdrop" data-close-details type="button" aria-label="Close">
+</button>
+<section class="dialog workflow-details-dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+<header>
+<div>
+<p class="eyebrow">WORKFLOW DETAILS</p>
+<h2 id="detailsTitle">Employee Workflow</h2>
+</div>
+<button class="close-button" data-close-details type="button">?</button>
+</header>
+<div class="modal-body" id="detailsContent">
+</div>
+<footer>
+<button class="button secondary" data-close-details type="button">Close</button>
+<a class="button secondary" id="detailsTasksLink" href="hr-tasks.html">Review Tasks</a>
+<button class="button primary" id="detailsStatusButton" type="button">Update Status</button>
+</footer>
+</section>
+</div>
+
+<div class="modal" id="statusModal" hidden>
+<button class="modal-backdrop" data-close-status type="button" aria-label="Close">
+</button>
+<section class="dialog compact-dialog" role="dialog" aria-modal="true" aria-labelledby="statusTitle">
+<header>
+<div>
+<p class="eyebrow">WORKFLOW STATE</p>
+<h2 id="statusTitle">Update Status</h2>
+</div>
+<button class="close-button" data-close-status type="button">?</button>
+</header>
+<form id="statusForm">
+<div class="modal-body">
+<p>Current status: <strong id="currentStatus">Not Started</strong>
+</p>
+<label class="modal-field">New Status<select id="newStatus">
+<option>Not Started</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+</label>
+<p class="warning" id="completionWarning" hidden>All onboarding tasks should be completed before closing this workflow.</p>
+<p class="modal-error" id="statusError">
+</p>
+</div>
+<footer>
+<button class="button secondary" data-close-status type="button">Cancel</button>
+<button class="button primary" id="statusSubmit" type="submit">Update Status</button>
+</footer>
+</form>
+</section>
+</div>
+
+<div class="modal" id="templateModal" hidden>
+<button class="modal-backdrop" data-close-template type="button" aria-label="Close">
+</button>
+<section class="dialog compact-dialog" role="dialog" aria-modal="true" aria-labelledby="templateTitle">
+<header>
+<div>
+<p class="eyebrow">WORKFLOW TEMPLATE</p>
+<h2 id="templateTitle">Change Template</h2>
+</div>
+<button class="close-button" data-close-template type="button">?</button>
+</header>
+<form id="templateForm">
+<div class="modal-body">
+<label class="modal-field">Active Template<select id="changeTemplate">
+<option value="">Select a template</option>
+</select>
+</label>
+<p class="warning" id="templateWarning" hidden>Changing the template for an active workflow may affect the employee's onboarding tasks. Existing tasks will be kept.</p>
+<p class="modal-error" id="templateError">
+</p>
+</div>
+<footer>
+<button class="button secondary" data-close-template type="button">Cancel</button>
+<button class="button primary" id="templateSubmit" type="submit">Update Template</button>
+</footer>
+</form>
+</section>
+</div>
+<script src="js/shared-sidebar.js">
+</script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/hr-workflows.js">
+</script>
+</body>
+</html>
+

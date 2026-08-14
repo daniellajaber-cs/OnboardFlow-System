@@ -7,6 +7,9 @@
     <title>Reports &amp; Analytics | OnboardFlow</title>
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
 </head>
 <body>
     <div class="dashboard-shell">
@@ -42,7 +45,7 @@
                 </section>
 
                 <section class="analytics-controls" aria-label="Report date range">
-                    <div class="range-buttons"><button type="button" data-range="7">7 Days</button><button type="button" data-range="30">30 Days</button><button class="active" type="button" data-range="90">90 Days</button><button type="button" data-range="custom">Custom</button></div>
+                    <div class="range-buttons"><button type="button" data-range="all">All Time</button><button type="button" data-range="7">7 Days</button><button type="button" data-range="30">30 Days</button><button class="active" type="button" data-range="90">90 Days</button><button type="button" data-range="custom">Custom</button></div>
                     <div class="custom-range" id="customRange" hidden><label>From <input id="dateFrom" type="date"></label><label>To <input id="dateTo" type="date"></label><button id="applyCustom" type="button">Apply</button></div>
                     <button class="analytics-refresh" id="refreshAnalytics" type="button">↻ Refresh data</button>
                 </section>
@@ -85,6 +88,8 @@
         </div>
         <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
     </div>
+    <script src="js/shared-sidebar.js"></script>
+<script src="js/shared-icons.js"></script>
     <script src="js/analytics.js"></script>
 </body>
 </html>

@@ -1,0 +1,73 @@
+.app-search {
+    width: 100%;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid #d7dfeb;
+    border-radius: 10px;
+    box-sizing: border-box;
+    color: #94a3b8;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.app-search:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+.app-search-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+.app-search:focus-within .app-search-icon { color: #2563eb; }
+.app-search-icon svg { width: 18px; height: 18px; display: block; }
+.app-search .app-search-input {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+}
+.app-search .app-search-input::placeholder { color: #94a3b8; opacity: 1; }
+.app-search .app-search-input[type="search"] { appearance: none; -webkit-appearance: none; }
+.app-search .app-search-input::-webkit-search-decoration { -webkit-appearance: none; }
+.app-search-topbar { width: min(460px, 40vw); max-width: 460px; }
+.app-search-filter { width: 100%; }
+.app-search-host {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    height: auto;
+}
+.app-search-clear {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.filter-group > label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 600; color: #334155; }
+@media (max-width: 900px) { .app-search, .app-search-topbar { width: 100%; max-width: none; } }
+

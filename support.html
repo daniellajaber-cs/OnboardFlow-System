@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OnboardFlow shared Support Center">
+    <title>Support Center | OnboardFlow</title>
+    <link rel="stylesheet" href="css/support.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="support-shell">
+    <aside id="sidebar" class="app-sidebar"></aside>
+    <div class="support-page">
+        <header class="support-topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+            <label class="top-search"><input id="topSearch" type="search" placeholder="Search support requests" aria-label="Search support requests"></label>
+            <div class="topbar-actions"><button class="notification" type="button" aria-label="Notifications">◇</button><div class="profile"><span class="avatar" id="profileAvatar">U</span><span><strong id="profileName"></strong><small id="profileRole"></small></span></div><button class="top-logout" id="topLogout" type="button">Logout</button></div>
+        </header>
+        <main class="support-main">
+            <section class="page-heading"><div><p class="eyebrow">ONBOARDFLOW SUPPORT</p><h1 id="pageTitle">Support Center</h1><p id="pageSubtitle"></p></div><button class="primary-button" id="newRequestButton" type="button">Submit Request</button></section>
+            <div class="page-message" id="pageMessage" role="status" aria-live="polite" hidden></div>
+            <div class="support-tabs" id="supportTabs" hidden><button class="active" data-tab="my" type="button">My Requests</button><button data-tab="queue" type="button">HR Queue</button></div>
+            <section class="kpi-grid" id="summaryGrid" aria-label="Support summary"></section>
+
+            <div id="personalWorkspace">
+                <section class="personal-grid">
+                    <article class="card request-form-card" id="requestFormCard"><header><h2>Submit a Support Request</h2><p>Share the issue and the appropriate support team will follow up.</p></header><form id="requestForm" novalidate>
+                        <label><span>Subject</span><input id="requestSubject" maxlength="120" placeholder="Briefly describe your issue"><small id="subjectError"></small></label>
+                        <div class="form-row"><label><span>Category</span><select id="requestCategory"><option value="">Select a category</option></select><small id="categoryError"></small></label><label><span>Priority</span><select id="requestPriority"><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select><small id="priorityError"></small></label></div>
+                        <label><span>Message</span><textarea id="requestMessage" rows="6" maxlength="2000" placeholder="Describe the issue and include any useful details."></textarea><span class="counter" id="messageCounter">0 / 2000</span><small id="messageError"></small></label>
+                        <footer><button class="secondary-button" id="clearRequestButton" type="button">Clear</button><button class="primary-button" id="submitRequestButton" type="submit">Submit Request</button></footer>
+                    </form></article>
+                    <section class="quick-categories" aria-labelledby="quickHeading"><header><h2 id="quickHeading">Quick Support Categories</h2><p>Select a category to start a request.</p></header><div id="quickCategoryGrid"></div></section>
+                </section>
+            </div>
+
+            <section class="card queue-card">
+                <header><div><h2 id="queueTitle">My Support Requests</h2><p id="queueSubtitle">Track requests and support responses.</p></div></header>
+                <div class="filters" id="filters">
+                    <label class="filter-search"><input id="filterSearch" type="search" placeholder="Search requests"></label>
+                    <select id="roleFilter" aria-label="Filter requester role" hidden><option value="">All Roles</option><option>Employee</option><option>Manager</option><option>HR</option><option>Admin</option></select>
+                    <select id="categoryFilter" aria-label="Filter category"><option value="">All Categories</option></select>
+                    <select id="priorityFilter" aria-label="Filter priority"><option value="">All Priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>
+                    <select id="statusFilter" aria-label="Filter status"><option value="">All Statuses</option><option>Open</option><option>In Review</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select>
+                    <select id="assignmentFilter" aria-label="Filter assignment" hidden><option value="">All Assignments</option><option>Unassigned</option><option>Admin Support</option><option>HR Support</option><option>IT Support</option></select>
+                    <select id="sortFilter" aria-label="Sort requests"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="urgent">Urgent First</option><option value="priority">Priority</option><option value="status">Status</option></select>
+                    <button class="text-button" id="clearFiltersButton" type="button">Clear Filters</button>
+                </div>
+                <div class="table-scroll"><table><thead id="queueHead"></thead><tbody id="queueBody"></tbody></table></div>
+            </section>
+        </main>
+    </div>
+    <button class="sidebar-overlay" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+</div>
+
+<div class="modal" id="requestModal" hidden><button class="modal-backdrop" data-close-modal type="button" aria-label="Close request details"></button><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><div><p id="modalRequestId"></p><h2 id="modalTitle">Request details</h2></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></header><div id="requestDetails"></div><form id="managementForm" hidden><h3>Manage Request</h3><div class="form-row"><label id="assignmentField"><span>Assigned To</span><select id="manageAssignment"><option>Unassigned</option><option>Admin Support</option><option>HR Support</option><option>IT Support</option></select></label><label><span>Status</span><select id="manageStatus"></select></label></div><label><span>Support Response</span><textarea id="manageResponse" rows="5" maxlength="2000"></textarea></label><footer><button class="secondary-button" data-close-modal type="button">Cancel</button><button class="primary-button" id="saveManagementButton" type="submit">Save Changes</button></footer></form></section></div>
+
+<script src="js/shared-sidebar.js"></script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/support.js"></script>
+</body>
+</html>

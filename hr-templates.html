@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Manage reusable OnboardFlow onboarding templates">
+<title>Templates | OnboardFlow HR</title>
+<link rel="stylesheet" href="css/hr-team.css">
+<link rel="stylesheet" href="css/hr-templates.css">
+<link rel="stylesheet" href="css/shared-sidebar.css">
+<link rel="stylesheet" href="css/shared-typography.css">
+<link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="hr-dashboard.html">
+<span class="brand-mark">O</span>
+<span>OnboardFlow<small>HR Admin</small>
+</span>
+</a>
+<nav aria-label="HR navigation">
+<a href="hr-dashboard.html">
+<span>?</span>Dashboard</a>
+<a href="hr-team.html">
+<span>?</span>Team</a>
+<a href="hr-workflows.html">
+<span>?</span>Workflows</a>
+<a href="hr-tasks.html">
+<span>?</span>Tasks</a>
+<a href="hr-documents.html">
+<span>?</span>Documents</a>
+<a href="hr-analytics.html">
+<span>?</span>Analytics</a>
+<a class="active" href="hr-templates.html" aria-current="page">
+<span>?</span>Templates</a>
+</nav>
+<button class="sidebar-logout" id="sidebarLogout" type="button">? <span>Logout</span>
+</button>
+</aside>
+<button class="backdrop" id="sidebarBackdrop" aria-label="Close menu" type="button">
+</button>
+<div class="page">
+<header class="topbar">
+<button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">?</button>
+<label class="top-search">
+<input id="topSearch" type="search" placeholder="Search templates..." aria-label="Search templates">
+</label>
+<div class="topbar-actions">
+<button class="notification" aria-label="Notifications" type="button">?<i>
+</i>
+</button>
+<div class="profile">
+<span class="avatar" id="profileAvatar">RA</span>
+<span>
+<strong id="profileName">Rania Ali</strong>
+<small>HR</small>
+</span>
+</div>
+<button class="logout-button" id="logoutButton" type="button">Logout</button>
+</div>
+</header>
+<main>
+<section class="page-heading">
+<div>
+<p class="eyebrow">ONBOARDING CONFIGURATION</p>
+<h1>Templates</h1>
+<p>Create and manage reusable onboarding plans for different employee roles and departments.</p>
+</div>
+<div class="heading-actions">
+<button class="button secondary" id="refreshButton" type="button">Refresh</button>
+<button class="button primary" id="createTemplateButton" type="button">Create Template</button>
+</div>
+</section>
+<div class="page-message" id="pageMessage" role="status" hidden>
+</div>
+<section class="template-kpis" id="summaryGrid" aria-label="Template summary">
+</section>
+<section class="template-filter-panel">
+<div class="template-filter-grid">
+<div class="filter-group">
+<label for="templateSearch">Search</label>
+<div class="search-wrapper">
+<input id="templateSearch" type="search" placeholder="Search templates, categories, departments...">
+</div>
+</div>
+<div class="filter-group">
+<label for="statusFilter">Status</label>
+<select id="statusFilter">
+<option value="">All Statuses</option>
+<option>Active</option>
+<option>Draft</option>
+<option>Archived</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="categoryFilter">Category</label>
+<select id="categoryFilter">
+<option value="">All Categories</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="departmentFilter">Department</label>
+<select id="departmentFilter">
+<option value="">All Departments</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="usageFilter">Usage</label>
+<select id="usageFilter">
+<option value="">All Templates</option>
+<option value="assigned">Assigned</option>
+<option value="unassigned">Not Assigned</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="sortFilter">Sort</label>
+<select id="sortFilter">
+<option value="name">Name A-Z</option>
+<option value="updated">Recently Updated</option>
+<option value="assigned">Most Assigned</option>
+<option value="steps">Most Steps</option>
+<option value="duration-asc">Duration Shortest</option>
+<option value="duration-desc">Duration Longest</option>
+</select>
+</div>
+<div class="filter-group filter-clear">
+<label class="invisible-label">Actions</label>
+<button id="clearFiltersButton" type="button">Clear Filters</button>
+</div>
+</div>
+</section>
+<section class="template-showcase">
+<header>
+<div>
+<h2>Onboarding Templates</h2>
+<p>Reusable plans available across employee onboarding workflows.</p>
+</div>
+</header>
+<div class="template-card-grid" id="templateCardGrid">
+<div class="empty-state">Loading onboarding templates...</div>
+</div>
+</section>
+<section class="table-card templates-table-card">
+<header>
+<div>
+<h2>All Templates</h2>
+<p id="resultsSummary">Loading onboarding templates...</p>
+</div>
+</header>
+<div class="templates-table-wrapper">
+<table class="hr-templates-table">
+<thead>
+<tr>
+<th>Template</th>
+<th>Category</th>
+<th>Department</th>
+<th>Steps</th>
+<th>Duration</th>
+<th>Assigned Employees</th>
+<th>Status</th>
+<th>Last Updated</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="templatesTableBody">
+<tr>
+<td colspan="9" class="empty-cell">Loading onboarding templates...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+<div class="modal" id="templateModal" hidden>
+<button class="modal-backdrop" data-close-template type="button" aria-label="Close">
+</button>
+<section class="dialog form-dialog template-form-dialog" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+<header>
+<div>
+<p class="eyebrow" id="templateModalLabel">NEW TEMPLATE</p>
+<h2 id="templateModalTitle">Create Onboarding Template</h2>
+</div>
+<button class="close-button" data-close-template type="button">?</button>
+</header>
+<form id="templateForm">
+<input type="hidden" id="templateId">
+<div class="template-form-grid">
+<label>Template Name<input id="templateName" maxlength="100" required>
+<small id="templateNameError">
+</small>
+</label>
+<label>Category<input id="templateCategory" required>
+<small id="templateCategoryError">
+</small>
+</label>
+<label>Department<input id="templateDepartment" required>
+<small id="templateDepartmentError">
+</small>
+</label>
+<label>Duration (Days)<input id="templateDuration" type="number" min="1" max="365" required>
+<small id="templateDurationError">
+</small>
+</label>
+<label class="full-field">Description<textarea id="templateDescription" maxlength="1000" rows="4">
+</textarea>
+<small id="templateDescriptionError">
+</small>
+</label>
+<label>Status<select id="templateStatus">
+<option>Draft</option>
+<option>Active</option>
+</select>
+<small id="templateStatusError">
+</small>
+</label>
+</div>
+<p class="modal-error" id="templateFormError">
+</p>
+<footer>
+<button class="button secondary" data-close-template type="button">Cancel</button>
+<button class="button primary" id="templateSubmit" type="submit">Create Template</button>
+</footer>
+</form>
+</section>
+</div>
+<div class="modal" id="builderModal" hidden>
+<button class="modal-backdrop" data-close-builder type="button" aria-label="Close">
+</button>
+<section class="dialog builder-dialog" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+<header>
+<div>
+<p class="eyebrow">TEMPLATE BUILDER</p>
+<h2 id="builderTitle">Template</h2>
+</div>
+<button class="close-button" data-close-builder type="button">?</button>
+</header>
+<div class="builder-body">
+<section class="builder-overview" id="builderOverview">
+</section>
+<section class="builder-steps">
+<header>
+<div>
+<h3>Onboarding Steps</h3>
+<p>Steps affect future workflows; existing employee tasks remain unchanged.</p>
+</div>
+<button class="button primary" id="addStepButton" type="button">Add Step</button>
+</header>
+<ol class="builder-step-list" id="builderStepList">
+</ol>
+</section>
+</div>
+<footer>
+<button class="button secondary" data-close-builder type="button">Close</button>
+<button class="button primary" id="builderEditButton" type="button">Edit Template</button>
+</footer>
+</section>
+</div>
+<div class="modal" id="stepModal" hidden>
+<button class="modal-backdrop" data-close-step type="button" aria-label="Close">
+</button>
+<section class="dialog form-dialog step-dialog" role="dialog" aria-modal="true" aria-labelledby="stepModalTitle">
+<header>
+<div>
+<p class="eyebrow">ONBOARDING STEP</p>
+<h2 id="stepModalTitle">Add Step</h2>
+</div>
+<button class="close-button" data-close-step type="button">?</button>
+</header>
+<form id="stepForm">
+<input type="hidden" id="stepId">
+<div class="template-form-grid one-column">
+<label>Step Title<input id="stepTitle" required>
+<small id="stepTitleError">
+</small>
+</label>
+<label>Responsible Department<select id="stepDepartment">
+<option>HR</option>
+<option>IT</option>
+<option>Manager</option>
+<option>Engineering</option>
+<option>Marketing</option>
+<option>Finance</option>
+<option>Operations</option>
+<option>Other</option>
+</select>
+<small id="stepDepartmentError">
+</small>
+</label>
+<label>Step Order<input id="stepOrder" type="number" min="1" required>
+<small id="stepOrderError">
+</small>
+</label>
+<label class="checkbox-field">
+<input id="stepRequired" type="checkbox" checked> Required step</label>
+</div>
+<p class="modal-error" id="stepFormError">
+</p>
+<footer>
+<button class="button secondary" data-close-step type="button">Cancel</button>
+<button class="button primary" id="stepSubmit" type="submit">Add Step</button>
+</footer>
+</form>
+</section>
+</div>
+<div class="modal" id="confirmModal" hidden>
+<button class="modal-backdrop" data-close-confirm type="button" aria-label="Close">
+</button>
+<section class="dialog confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+<header>
+<div>
+<p class="eyebrow">PLEASE CONFIRM</p>
+<h2 id="confirmTitle">Confirm action</h2>
+</div>
+<button class="close-button" data-close-confirm type="button">?</button>
+</header>
+<div class="confirm-copy">
+<p id="confirmMessage">
+</p>
+<small id="confirmExplanation">
+</small>
+</div>
+<footer>
+<button class="button secondary" data-close-confirm type="button">Cancel</button>
+<button class="button danger" id="confirmButton" type="button">Confirm</button>
+</footer>
+</section>
+</div>
+<script src="js/shared-sidebar.js">
+</script>
+<script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/hr-templates.js">
+</script>
+</body>
+</html>
+

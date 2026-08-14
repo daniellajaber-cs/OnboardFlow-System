@@ -37,6 +37,18 @@
         try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); }
         catch (error) { localStorage.removeItem(STORAGE_KEY); return null; }
     }
+    function identityHeaders(json) {
+        const user = readStoredUser() || {};
+        const headers = { Accept: "application/json", "X-OnboardFlow-User-Email": user.email || "", "X-OnboardFlow-User-Role": user.role || "" };
+        if (json) headers["Content-Type"] = "application/json";
+        return headers;
+    }
+    function loadErrorMessage(error) {
+        if (error.status === 401 || error.status === 403) return "Your Employee session could not be verified.";
+        if (error.status === 404) return "Your employee onboarding profile has not been created yet.";
+        if (error.status >= 500) return "Unable to load your onboarding information.";
+        return "Unable to connect to the OnboardFlow backend.";
+    }
     function protectEmployeePage() {
         const user = readStoredUser();
         if (!user) { window.location.replace("login.html"); return null; }
@@ -220,24 +232,25 @@
         byId("taskBoard").innerHTML = '<p class="empty-state">Loading your tasks...</p>';
         byId("tasksBody").innerHTML = '<tr><td colspan="6" class="empty-state">Loading your tasks...</td></tr>';
     }
-    function showErrorState() {
+    function showErrorState(error) {
         allTasks = []; visibleTasks = [];
         renderSummary({});
+        document.querySelectorAll(".kpi-card__value").forEach(function (value) { value.textContent = "—"; });
         byId("priorityTask").innerHTML = '<p class="empty-state">Your next task is unavailable.</p>';
         byId("taskBoard").innerHTML = '<p class="empty-state">Unable to load your tasks.</p>';
-        byId("tasksBody").innerHTML = '<tr><td colspan="6" class="empty-state">Unable to load your tasks. Please make sure the backend server is running.</td></tr>';
-        showMessage("Unable to load your tasks. Please make sure the backend server is running.", true);
+        byId("tasksBody").innerHTML = '<tr><td colspan="6" class="empty-state">Your tasks are currently unavailable.</td></tr>';
+        showMessage(loadErrorMessage(error), true);
     }
     async function readJson(response) {
         let data = null;
         try { data = await response.json(); } catch (error) { data = null; }
-        if (!response.ok) throw new Error((data && (data.message || data.error)) || "Request failed.");
+        if (!response.ok) { const error = new Error((data && (data.message || data.error)) || "Request failed."); error.status = response.status; throw error; }
         return data;
     }
     async function loadEmployeeTasks(silent) {
         if (!silent) showLoadingState();
         try {
-            const data = await readJson(await fetch(API_URL, { headers: { Accept: "application/json" } }));
+            const data = await readJson(await fetch(API_URL, { headers: identityHeaders(false) }));
             if (!data.employee || !data.summary || !Array.isArray(data.tasks)) throw new Error("Unexpected task response.");
             employee = data.employee;
             allTasks = data.tasks.map(normalizeTask);
@@ -248,7 +261,7 @@
             applyFilters();
         } catch (error) {
             console.error("Employee tasks load error:", error);
-            showErrorState();
+            showErrorState(error);
         }
     }
     async function updateTaskStatus(taskId, status, button) {
@@ -256,7 +269,7 @@
         try {
             await readJson(await fetch(API_URL + "/" + encodeURIComponent(taskId) + "/status", {
                 method: "PUT",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                headers: identityHeaders(true),
                 body: JSON.stringify({ status: status })
             }));
             closeTaskModal();

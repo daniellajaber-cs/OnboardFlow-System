@@ -1,4 +1,4 @@
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
     const LOGIN_API_URL = "http://localhost:5000/api/auth/login";
@@ -13,50 +13,98 @@
     const loginForm = document.getElementById("loginForm");
     const emailInput = document.getElementById("loginEmail");
     const passwordInput = document.getElementById("loginPassword");
-    const errorMessage = document.getElementById("loginError");
-    const successMessage = document.getElementById("loginSuccess");
+    const errorBox = document.getElementById("loginError");
+    const successBox = document.getElementById("loginSuccess");
     const submitButton = loginForm ? loginForm.querySelector('button[type="submit"]') : null;
 
+    function clearMessages() {
+        if (errorBox) {
+            errorBox.textContent = "";
+        }
+
+        if (successBox) {
+            successBox.textContent = "";
+        }
+    }
+
     function showError(message) {
-        errorMessage.textContent = message;
-        successMessage.textContent = "";
+        if (errorBox) {
+            errorBox.textContent = message;
+        }
+
+        if (successBox) {
+            successBox.textContent = "";
+        }
     }
 
     function showSuccess(message) {
-        successMessage.textContent = message;
-        errorMessage.textContent = "";
+        if (successBox) {
+            successBox.textContent = message;
+        }
+
+        if (errorBox) {
+            errorBox.textContent = "";
+        }
     }
 
     function setSubmitting(isSubmitting) {
-        if (!submitButton) return;
+        if (!submitButton) {
+            return;
+        }
 
         submitButton.disabled = isSubmitting;
         submitButton.setAttribute("aria-busy", String(isSubmitting));
-        submitButton.querySelector("span").textContent = isSubmitting ? "Signing In..." : "Sign In";
+        submitButton.textContent = isSubmitting ? "Signing In..." : "Sign In";
     }
 
-    function normalizeRole(role) {
-        const value = String(role || "").trim().toLowerCase();
+    function redirectByRole(role) {
+        const dashboardPage = DASHBOARD_PAGES[role];
 
-        if (value === "admin" || value === "hr admin") return "Admin";
-        if (value === "hr" || value === "human resources") return "HR";
-        if (value === "manager" || value === "department manager") return "Manager";
-        if (value === "employee") return "Employee";
+        if (!dashboardPage) {
+            console.error("Unknown role:", role);
+            localStorage.removeItem(STORAGE_KEY);
 
-        return "";
+            if (errorBox) {
+                errorBox.textContent = "Your account role is not supported.";
+            }
+            return;
+        }
+
+        window.location.href = dashboardPage;
     }
 
-    async function handleLogin(event) {
+    function isValidStoredUser(value) {
+        if (!value || typeof value !== "object") {
+            return false;
+        }
+
+        return Boolean(value.role);
+    }
+
+    try {
+        const storedUser = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+        if (storedUser && !isValidStoredUser(storedUser)) {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+    } catch (error) {
+        localStorage.removeItem(STORAGE_KEY);
+    }
+
+    if (!loginForm || !emailInput || !passwordInput) {
+        console.error("Login form elements were not found.");
+        return;
+    }
+
+    loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
+        clearMessages();
 
         const email = emailInput.value.trim();
         const password = passwordInput.value;
 
-        errorMessage.textContent = "";
-        successMessage.textContent = "";
-
         if (!email || !password) {
-            showError("Please enter both your email address and password.");
+            showError("Please enter your email and password.");
             return;
         }
 
@@ -74,62 +122,33 @@
                 })
             });
 
-            let data;
-
-            try {
-                data = await response.json();
-            } catch (parseError) {
-                throw new Error("INVALID_SERVER_RESPONSE");
-            }
-
-            console.log("Login response:", data);
+            const data = await response.json();
 
             if (!response.ok) {
-                showError(data.error || data.message || "Login failed. Please check your credentials and try again.");
-                return;
+                throw new Error(data.message || data.error || "Invalid email or password.");
             }
 
             if (!data.user || !data.user.role) {
-                showError("Login succeeded, but the server did not return a valid user role.");
-                return;
+                throw new Error("Login response did not contain valid user information.");
             }
 
-            console.log("User role:", data.user.role);
+            const incomingRole = data.user.role;
+            const exactRole = ["Admin", "HR", "Manager", "Employee"].includes(incomingRole)
+                ? incomingRole
+                : "";
 
-            const normalizedRole = normalizeRole(data.user.role);
-            const dashboardPage = DASHBOARD_PAGES[normalizedRole];
-
-            if (!dashboardPage) {
-                showError("Your account role is not supported. Please contact an administrator.");
-                return;
+            if (!exactRole) {
+                throw new Error("Your account role is not supported.");
             }
 
-            const userToStore = Object.assign({}, data.user, {
-                role: normalizedRole
-            });
-
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(userToStore));
-            showSuccess(data.message || "Login successful. Redirecting...");
-
-            console.log("Redirecting to:", dashboardPage);
-            window.location.href = dashboardPage;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.user));
+            showSuccess("Login successful.");
+            redirectByRole(exactRole);
         } catch (error) {
-            console.error("Login request error:", error);
-
-            if (error.message === "INVALID_SERVER_RESPONSE") {
-                showError("The server returned an invalid response. Please try again.");
-            } else {
-                showError("Unable to connect to the OnboardFlow server. Make sure the backend is running on http://localhost:5000.");
-            }
+            console.error("Login error:", error);
+            showError(error.message || "Unable to sign in. Please try again.");
         } finally {
             setSubmitting(false);
         }
-    }
-
-    if (!loginForm || !emailInput || !passwordInput || !errorMessage || !successMessage) {
-        console.error("Login page setup error: one or more required elements are missing.");
-        return;
-    }
-
-    loginForm.addEventListener("submit", handleLogin);
-}());
+    });
+});

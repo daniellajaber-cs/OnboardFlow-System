@@ -1,0 +1,214 @@
+:root {
+    --font-size-xs: 11px;
+    --font-size-sm: 12px;
+    --font-size-md: 13px;
+    --font-size-base: 14px;
+    --font-size-lg: 15px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 22px;
+    --font-size-3xl: 30px;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+html { font-size: 16px; }
+html, body, button, input, select, textarea {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body { font-size: var(--font-size-lg); line-height: 1.5; color: #0f172a; }
+body button { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); }
+body input, body select, body textarea { font-size: var(--font-size-base); }
+input::placeholder, textarea::placeholder { color: #94a3b8; }
+body .menu-button, body .menu-toggle { font-size: 22px; }
+body .notification, body .notification-button, body .manager-notification, body .icon-button { font-size: 20px; }
+body .close-button, body .modal-close { font-size: 25px; font-weight: var(--font-weight-regular); }
+
+.page-title,
+body .welcome h1,
+body .page-heading h1,
+body .workflow-heading h1,
+body .tasks-heading h1,
+body .templates-heading h1,
+body .analytics-heading h1,
+body .team-heading h1,
+body .manager-contact-heading h1,
+body .manager-page-heading h1 {
+    margin: 0;
+    color: #0f172a;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+}
+.page-subtitle,
+body .welcome p:not(.eyebrow),
+body .page-heading p:not(.eyebrow),
+body .workflow-heading > div > p:last-child,
+body .manager-contact-heading > div > p:last-child {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+}
+.page-eyebrow, body .eyebrow, body .section-label {
+    color: #2563eb;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.section-title,
+body .card h2,
+body .panel h2,
+body .section-heading h2,
+body .manager-card__header h2,
+body .workflow-table-heading h2,
+body .template-showcase h2,
+body .table-card h2 {
+    color: #0f172a;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+}
+.section-subtitle,
+body .card header p,
+body .panel__header p,
+body .manager-card__header p,
+body .workflow-table-heading p,
+body .template-showcase header p,
+body .table-card header p {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: var(--font-size-md);
+    line-height: 1.45;
+}
+
+.metric-label,
+body .kpi-label,
+body .kpi small,
+body .manager-kpis small,
+body .workflow-stats small,
+body .template-kpi span {
+    color: #64748b;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+}
+.metric-value,
+body .kpi-value,
+body .kpi > strong,
+body .manager-kpis > article strong,
+body .workflow-stats > article strong,
+body .template-kpi > strong {
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+}
+.metric-helper, body .kpi-meta, body .template-kpi small {
+    color: #94a3b8;
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+}
+
+body .app-sidebar .sidebar-brand-name { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+body .app-sidebar .sidebar-nav-link { font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); }
+body .app-sidebar .sidebar-nav-link.active { font-weight: var(--font-weight-bold); }
+body .app-sidebar .sidebar-footer-link { font-size: var(--font-size-base); font-weight: var(--font-weight-medium); }
+body .app-sidebar .sidebar-footer-link.active { font-weight: var(--font-weight-bold); }
+
+.topbar-user-name,
+body .profile strong,
+body .manager-profile strong,
+body .topbar-actions strong,
+body .topbar__actions strong { color: #0f172a; font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); }
+.topbar-user-role,
+body .profile small,
+body .manager-profile small,
+body .topbar-actions small,
+body .topbar__actions small { color: #64748b; font-size: var(--font-size-sm); }
+.topbar-search input,
+body .top-search input,
+body .search input,
+body .search-box input { font-size: var(--font-size-base); }
+
+.form-label,
+.filter-group label,
+body .form-field > span,
+body .form-grid label,
+body .template-form-grid label,
+body .filters label > span,
+body .request-form-card label,
+body .modal form label {
+    color: #334155;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+}
+.form-error,
+body .form-error,
+body .modal-error,
+body form label small { font-size: var(--font-size-sm); }
+.form-help, body .form-help, body .counter, body .character-counter { color: #64748b; font-size: var(--font-size-sm); }
+
+.btn, .primary-btn, .secondary-btn,
+body .button, body .primary-button, body .secondary-button,
+body .manager-button, body .workflow-button,
+body .logout-button, body .topbar__logout, body .top-logout {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+}
+.task-action-btn, .doc-action-btn, .table-action-btn,
+body .row-actions button, body .document-action,
+body .template-action, body .action-button {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+}
+
+body table th {
+    color: #64748b;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+body table td { color: #334155; font-size: var(--font-size-md); line-height: 1.4; }
+.table-primary-text,
+body table td strong { color: #0f172a; font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.table-secondary-text,
+body table td small { color: #64748b; font-size: var(--font-size-sm); }
+
+.status-badge, .priority-badge, .role-badge,
+body .badge, body .status, body .task-status,
+body .workflow-status, body .manager-status, body .manager-priority,
+body .template-status, body .board-count, body .required-tag {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+}
+
+.modal-title,
+body .dialog h2,
+body .task-dialog h2,
+body .upload-dialog h2 { font-size: 20px; font-weight: var(--font-weight-bold); }
+.modal-subtitle, body .dialog header p { color: #64748b; font-size: var(--font-size-md); }
+.modal-body, body .dialog { font-size: var(--font-size-base); }
+
+@media (max-width: 768px) {
+    .page-title,
+    body .welcome h1,
+    body .page-heading h1,
+    body .workflow-heading h1,
+    body .tasks-heading h1,
+    body .templates-heading h1,
+    body .analytics-heading h1,
+    body .team-heading h1,
+    body .manager-contact-heading h1,
+    body .manager-page-heading h1 { font-size: 26px; }
+    .metric-value,
+    body .kpi-value,
+    body .kpi > strong,
+    body .manager-kpis > article strong,
+    body .workflow-stats > article strong,
+    body .template-kpi > strong { font-size: 24px; }
+}

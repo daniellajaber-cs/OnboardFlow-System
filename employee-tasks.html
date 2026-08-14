@@ -6,6 +6,10 @@
     <meta name="description" content="View and complete your assigned OnboardFlow onboarding tasks.">
     <title>My Tasks | OnboardFlow</title>
     <link rel="stylesheet" href="css/employee-tasks.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
 </head>
 <body>
     <div class="app-shell">
@@ -27,7 +31,7 @@
         <div class="page">
             <header class="topbar">
                 <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-                <label class="search-box"><span aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search my tasks..." aria-label="Search my tasks"></label>
+                <label class="search-box"><input id="topSearch" type="search" placeholder="Search my tasks..." aria-label="Search my tasks"></label>
                 <div class="topbar__actions">
                     <button class="notification-button" type="button" aria-label="Notifications">♢<i></i></button>
                     <div class="profile"><span class="profile__avatar" id="profileAvatar">MH</span><span><strong id="profileName">Maya Hassan</strong><small id="profileRole">Employee</small></span></div>
@@ -49,7 +53,7 @@
                 </section>
 
                 <section class="filters card" aria-label="Task filters">
-                    <label class="filter-search"><span>Search</span><input id="taskSearch" type="search" placeholder="Search by task title or department"></label>
+                    <label class="filter-search"><input id="taskSearch" type="search" placeholder="Search by task title or department"></label>
                     <label><span>Status</span><select id="statusFilter"><option value="">All Statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option><option>Overdue</option></select></label>
                     <label><span>Priority</span><select id="priorityFilter"><option value="">All Priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></label>
                     <label><span>Department</span><select id="departmentFilter"><option value="">All Departments</option></select></label>
@@ -81,6 +85,9 @@
             <footer id="modalActions"><button class="button button--secondary" type="button" data-close-modal>Close</button></footer>
         </section>
     </div>
+    <script src="js/shared-sidebar.js"></script>
+    <script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
     <script src="js/employee-tasks.js"></script>
 </body>
 </html>

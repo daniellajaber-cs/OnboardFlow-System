@@ -61,6 +61,17 @@
         window.location.replace(ROLE_PAGES[userRole] || "login.html");
         return;
     }
+    function identityHeaders(json) {
+        const headers = { Accept: "application/json", "X-OnboardFlow-User-Email": user.email, "X-OnboardFlow-User-Role": user.role };
+        if (json) headers["Content-Type"] = "application/json";
+        return headers;
+    }
+    function loadErrorMessage(error) {
+        if (error.status === 401 || error.status === 403) return "Your Employee session could not be verified.";
+        if (error.status === 404) return "Your employee onboarding profile has not been created yet.";
+        if (error.status >= 500) return "Unable to load your onboarding information.";
+        return "Unable to connect to the OnboardFlow backend.";
+    }
 
     function setIdentity(name) {
         const fullName = String(name || user.fullName || "Maya Hassan").trim();
@@ -178,14 +189,14 @@
     async function readJson(response) {
         let data = null;
         try { data = await response.json(); } catch (error) { data = null; }
-        if (!response.ok) throw new Error((data && (data.message || data.error)) || "Request failed.");
+        if (!response.ok) { const error = new Error((data && (data.message || data.error)) || "Request failed."); error.status = response.status; throw error; }
         return data;
     }
     async function loadDashboard() {
         renderLoading();
         setMessage("");
         try {
-            const data = await readJson(await fetch(API_URL, { headers: { Accept: "application/json" } }));
+            const data = await readJson(await fetch(API_URL, { headers: identityHeaders(false) }));
             if (!data || !data.employee || !data.summary || !Array.isArray(data.tasks)) {
                 throw new Error("The dashboard returned an unexpected response.");
             }
@@ -199,10 +210,11 @@
             console.error("Employee dashboard load error:", error);
             dashboardData = { tasks: [] };
             renderSummary({});
+            document.querySelectorAll(".kpi-card__value").forEach(function (value) { value.textContent = "—"; });
             byId("profileDetails").innerHTML = '<p class="empty-state">Your onboarding profile is unavailable.</p>';
             byId("tasksBody").innerHTML = '<tr><td colspan="5" class="empty-state">Your tasks are unavailable.</td></tr>';
             renderTimeline([]);
-            setMessage("Unable to load your onboarding dashboard. Please make sure the backend server is running.");
+            setMessage(loadErrorMessage(error));
         }
     }
     async function markComplete(taskId, button) {
@@ -212,7 +224,7 @@
         try {
             await readJson(await fetch(TASK_STATUS_URL + encodeURIComponent(taskId) + "/status", {
                 method: "PUT",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                headers: identityHeaders(true),
                 body: JSON.stringify({ status: "Completed" })
             }));
             await loadDashboard();

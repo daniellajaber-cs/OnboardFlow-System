@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OnboardFlow personal account settings">
+    <title>Settings | OnboardFlow</title>
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
+</head>
+<body>
+<div class="settings-shell">
+    <aside class="app-sidebar" id="sidebar"></aside>
+    <div class="settings-page">
+        <header class="settings-topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"></button>
+            <div class="topbar-spacer"></div>
+            <div class="topbar-profile"><span class="avatar" id="topbarAvatar">U</span><span><strong id="topbarName"></strong><small id="topbarRole"></small></span></div>
+            <button class="topbar-logout" id="topbarLogout" type="button">Logout</button>
+        </header>
+        <main class="settings-main">
+            <section class="page-heading"><div><p class="eyebrow">PERSONAL SETTINGS</p><h1>Settings</h1><p id="pageSubtitle">Manage your account and preferences.</p></div></section>
+            <div class="settings-message" id="settingsMessage" role="status" aria-live="polite">Loading your settings...</div>
+
+            <section class="settings-card account-card" id="accountCard" hidden>
+                <div class="account-avatar" id="accountAvatar">U</div>
+                <div><h2 id="accountName"></h2><p id="accountEmail"></p><div class="account-meta"><span class="role-badge" id="accountRole"></span><span class="active-badge">Active</span><span id="memberSince"></span></div></div>
+            </section>
+
+            <section class="settings-card" id="profileCard" hidden>
+                <header><h2>Profile Information</h2><p>Your account and employment information is managed by OnboardFlow administrators.</p></header>
+                <div class="info-grid" id="profileGrid"></div>
+            </section>
+
+            <section class="settings-card" id="notificationCard" hidden>
+                <header><h2>Notification Preferences</h2><p>Choose which OnboardFlow updates you want to receive.</p></header>
+                <form id="notificationForm"><div class="preference-list" id="preferenceList"></div><footer><button class="primary-button" id="savePreferencesButton" type="submit">Save Preferences</button></footer></form>
+            </section>
+
+            <section class="settings-card" id="securityCard" hidden>
+                <header><h2>Security</h2><p>Update your account password.</p></header>
+                <form class="password-form" id="passwordForm" novalidate>
+                    <label><span>Current Password</span><div class="password-field"><input id="currentPassword" type="password" autocomplete="current-password"><button data-toggle-password="currentPassword" type="button">Show</button></div><small id="currentPasswordError"></small></label>
+                    <label><span>New Password</span><div class="password-field"><input id="newPassword" type="password" autocomplete="new-password"><button data-toggle-password="newPassword" type="button">Show</button></div><small id="newPasswordError"></small></label>
+                    <label><span>Confirm New Password</span><div class="password-field"><input id="confirmPassword" type="password" autocomplete="new-password"><button data-toggle-password="confirmPassword" type="button">Show</button></div><small id="confirmPasswordError"></small></label>
+                    <footer><button class="primary-button" id="changePasswordButton" type="submit">Change Password</button></footer>
+                </form>
+            </section>
+        </main>
+    </div>
+    <button class="sidebar-overlay" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+</div>
+<script src="js/shared-sidebar.js"></script>
+<script src="js/shared-icons.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

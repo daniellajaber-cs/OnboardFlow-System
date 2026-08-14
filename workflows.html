@@ -7,6 +7,10 @@
     <title>Onboarding Workflows | OnboardFlow</title>
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/workflows.css">
+    <link rel="stylesheet" href="css/shared-sidebar.css">
+    <link rel="stylesheet" href="css/shared-typography.css">
+    <link rel="stylesheet" href="css/shared-search.css">
+    <link rel="stylesheet" href="css/shared-icons.css">
 </head>
 <body>
     <div class="dashboard-shell">
@@ -58,7 +62,7 @@
                 </section>
 
                 <section class="workflow-filters" aria-label="Search and filter workflows">
-                    <label class="workflow-search"><span aria-hidden="true">⌕</span><input id="workflowSearch" type="search" placeholder="Search workflows by employee or template…" aria-label="Search workflows"></label>
+                    <label class="workflow-search"><input id="workflowSearch" type="search" placeholder="Search workflows by employee or template…" aria-label="Search workflows"></label>
                     <label><span class="sr-only">Status</span><select id="statusFilter"><option value="">All statuses</option><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
                     <label><span class="sr-only">Template</span><select id="templateFilter"><option value="">All templates</option></select></label>
                     <label><span class="sr-only">Department</span><select id="departmentFilter"><option value="">All departments</option></select></label>
@@ -81,6 +85,9 @@
         </div>
         <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
     </div>
+    <script src="js/shared-sidebar.js"></script>
+    <script src="js/shared-search.js"></script>
+<script src="js/shared-icons.js"></script>
     <script src="js/workflows.js"></script>
 </body>
 </html>

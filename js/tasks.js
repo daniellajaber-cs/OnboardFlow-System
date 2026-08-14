@@ -29,6 +29,14 @@
         return;
     }
 
+    const nativeFetch = window.fetch.bind(window);
+    function authFetch(url, options) {
+        options = options || {};
+        options.headers = Object.assign({}, options.headers || {}, { "X-OnboardFlow-User-Email": user.email, "X-OnboardFlow-User-Role": user.role });
+        return nativeFetch(url, options);
+    }
+    const fetch = authFetch;
+
     function initials(value) {
         return String(value || "U").trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join("").toUpperCase() || "U";
     }
@@ -39,8 +47,10 @@
         byId("profileName").textContent = name;
         byId("profileRole").textContent = role;
         byId("profileAvatar").textContent = initials(name);
-        byId("dashboardLink").href = ROLE_PAGES[role];
-        byId("sidebarRole").textContent = ROLE_LABELS[role];
+        const dashboardLink = byId("dashboardLink");
+        const sidebarRole = byId("sidebarRole");
+        if (dashboardLink) dashboardLink.href = ROLE_PAGES[role];
+        if (sidebarRole) sidebarRole.textContent = ROLE_LABELS[role];
     }
 
     function logout() {
